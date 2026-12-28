@@ -1,0 +1,8 @@
+{
+  "name": "skill-quest",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gamified discovery for real Claude skills, fetched live from GitHub.",
+  "scripts": { "dev": "node server.js" },
+  "engines": { "node": ">=18" }
+}

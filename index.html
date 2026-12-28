@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SKILL QUEST — Find your next superpower</title>
+<meta name="description" content="A calm expedition through real AI skills for Claude, Codex, Antigravity, Cursor and more. Search in plain words, play, and install in one copy.">
+<meta property="og:title" content="SKILL QUEST — Find your next superpower">
+<meta property="og:description" content="Real AI skills, found live on the web. Play The Expedition or Install Duel, then install for Claude, Codex, Antigravity, Cursor and more.">
+<meta name="theme-color" content="#f7f1e3">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Skill Quest: your next superpower is one skill away. Real AI skills for Claude, Codex, Antigravity, Cursor and more.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SKILL QUEST — Find your next superpower">
+<meta name="twitter:description" content="Real AI skills, found live on the web. Play, then install for Claude, Codex, Antigravity, Cursor and more.">
+<meta name="twitter:image" content="/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Manrope:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop stop-color='%238c9e6a'/><stop offset='1' stop-color='%234c5a33'/></linearGradient></defs><rect width='32' height='32' rx='9' fill='%23f7f1e3'/><path d='M4 25 L12 13 L16 18 L21 9 L28 25Z' fill='url(%23g)'/></svg>">
+<style>
+/* ── design system: one hue per scale (tip 4), warm-tinted shadows (tip 16) ── */
+:root{
+  --paper:#f7f1e3; --paper-2:#fcf9f1; --paper-3:#efe6d0; --paper-4:#e2d5b8;
+  --ink:#33261b; --ink-2:#56442f; --ink-3:#6f5b45;
+  --sage-1:#eef1e4; --sage-2:#d5ddc2; --sage-3:#b3c194; --sage-4:#8c9e6a; --sage-5:#6b7d4c; --sage-6:#4c5a33;
+  --olive:#66702f; --olive-d:#525a24;
+  --rust-1:#f6e2d4; --rust-2:#e7b394; --rust-3:#c9724a; --rust:#a4532b; --rust-d:#7d3d1f;
+  --ochre-1:#f8ebc8; --ochre-2:#f1cf86; --ochre:#d99a2b; --ochre-d:#86590f;
+  --shadow-s:0 2px 8px -2px rgba(96,66,34,.16); --shadow:0 14px 34px -16px rgba(96,66,34,.32); --shadow-l:0 30px 70px -30px rgba(96,66,34,.45);
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Manrope",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --r-s:10px; --r:16px; --r-l:24px; --ease:cubic-bezier(.22,.8,.24,1); --speed:1;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--paper);overflow-x:clip}
+body{background:var(--paper) var(--grain);color:var(--ink);font:500 15.5px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;hanging-punctuation:first}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+::selection{background:var(--ochre-2)}
+:focus-visible{outline:2.5px solid var(--rust);outline-offset:3px;border-radius:10px} /* tip 11: keep the focus ring */
+code,pre,.mono{font-family:var(--mono);font-variant-numeric:slashed-zero;font-feature-settings:"zero" 1} /* tip 7 */
+code{font-size:13px;background:var(--paper-3);color:var(--ink);padding:1px 6px;border-radius:6px}
+
+/* ── splash: logo letters slide in, then the hero window grows to full screen ── */
+.splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--paper) var(--grain);transition:opacity .7s ease .15s}
+.splash.out{opacity:0;pointer-events:none}
+.splash-logo{display:flex;gap:.02em;font:600 clamp(44px,8vw,96px)/1 var(--serif);color:var(--rust);letter-spacing:.01em;transition:transform .8s var(--ease)}
+.splash-logo span{display:inline-block;overflow:hidden;padding:0 .01em}
+.splash-logo b{display:inline-block;font-weight:600;transform:translateY(105%);animation:letterUp .7s var(--ease) forwards;animation-delay:calc(var(--k)*45ms)}
+.splash.out .splash-logo{transform:translateY(-30px)}
+@keyframes letterUp{to{transform:none}}
+.splash-sub{position:absolute;bottom:14%;font:600 12px var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--ink-3);opacity:0;animation:fadeIn .6s ease .45s forwards}
+@keyframes fadeIn{to{opacity:1}}
+
+/* ── nav ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:12px;padding:16px clamp(16px,4vw,52px);transition:background .4s,box-shadow .4s,padding .4s}
+nav.solid{background:rgba(247,241,227,.96);box-shadow:0 1px 0 var(--paper-4);padding-top:11px;padding-bottom:11px}
+.logo{display:flex;align-items:center;gap:10px;font:700 26px/1 var(--serif);color:var(--rust);white-space:nowrap}
+.logo svg{width:30px;height:30px}
+.nav-links{display:flex;gap:2px;margin-left:auto;align-items:center}
+.nl{padding:8px 13px;border-radius:999px;color:var(--ink-2);font-weight:600;font-size:14px;display:flex;align-items:center;gap:7px;transition:background .25s,color .25s;white-space:nowrap}
+.nl:hover{color:var(--ink);background:rgba(110,85,55,.08)}
+.count{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--rust);color:#fff;font-size:12px;font-weight:700;display:inline-grid;place-items:center}
+.count[hidden]{display:none}
+.agent-pill{display:flex;align-items:center;gap:9px;padding:6px 14px 6px 6px;border-radius:999px;background:var(--paper-2);box-shadow:var(--shadow-s),inset 0 0 0 1.5px var(--olive);transition:box-shadow .25s;white-space:nowrap}
+.agent-pill:hover{box-shadow:var(--shadow),inset 0 0 0 1.5px var(--olive)}
+.agent-pill .ap-ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--olive);color:var(--paper-2)}
+.agent-pill .ap-ic svg.i{width:15px;height:15px}
+.agent-pill .ap-txt{line-height:1.1;text-align:left}
+.agent-pill .ap-txt small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--olive)}
+.agent-pill .ap-txt b{font-size:14px;font-weight:700;color:var(--ink)}
+.agent-pill .chev{color:var(--ink-3);font-size:11px}
+.xp{display:flex;align-items:center;gap:9px;padding:5px 13px 5px 5px;border-radius:999px;background:var(--paper-2);box-shadow:var(--shadow-s),inset 0 0 0 1px var(--paper-4);flex:none}
+.lv{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--sans);background:conic-gradient(var(--ochre) calc(var(--p)*1%),var(--paper-3) 0);position:relative}
+.lv::before{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--paper-2)}
+.lv span{position:relative}
+.xp-txt{line-height:1.15;text-align:left}.xp-txt b{font:700 12.5px var(--sans);display:block}.xp-txt small{color:var(--ink-3);font-size:12px;font-weight:600}
+.popover{position:fixed;z-index:60;top:68px;right:clamp(16px,4vw,52px);width:min(360px,calc(100vw - 32px));max-height:calc(100svh - 84px);overflow-y:auto;padding:10px;border-radius:var(--r-l);background:var(--paper-2);box-shadow:var(--shadow-l),inset 0 0 0 1px var(--paper-4);opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .25s,transform .3s var(--ease)}
+.popover.open{opacity:1;transform:none;pointer-events:auto}
+.popover p{font-size:13px;font-weight:600;color:var(--ink-3);padding:6px 10px 8px}
+/* tip 9: the highlight bleeds outward; the label never moves */
+.ag-opt{display:flex;align-items:center;gap:12px;width:100%;padding:10px;border-radius:14px;text-align:left;font-weight:700;font-size:14.5px;color:var(--ink);transition:background .2s}
+.ag-opt:hover{background:var(--paper-3)}
+.ag-opt.on{background:var(--sage-1);box-shadow:inset 0 0 0 1.5px var(--sage-4)}
+.ag-opt small{display:block;font-weight:600;font-size:12.5px;color:var(--ink-3)}
+.ag-opt .tick{margin-left:auto;color:var(--olive);opacity:0}
+.ag-opt.on .tick{opacity:1}
+.ag-ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--paper-3);color:var(--ink-2);flex:none}
+.ag-opt.on .ag-ic{background:var(--olive);color:var(--paper-2)}
+
+/* ── hero: a storybook window that grows in, then shrinks into a card as you scroll ── */
+.hero{position:relative;padding:0}
+.frame{position:relative;min-height:max(100svh,680px);overflow:hidden;isolation:isolate;transform-origin:50% 0;will-change:transform;transition:border-radius .5s var(--ease)}
+body.searching .frame{min-height:440px}
+.frame.rounded{border-radius:0 0 var(--r-l) var(--r-l)}
+body.intro .frame{transform:scale(.38);border-radius:28px;transition:transform 1.25s var(--ease),border-radius 1.25s var(--ease)}
+body.intro.grow .frame{transform:none;border-radius:0}
+.scene{position:absolute;inset:0;z-index:-1}
+.layer{position:absolute;inset:0;transform:translate3d(0,var(--rise,30px),0);transition:transform calc(1.8s*var(--speed)) var(--ease);transition-delay:calc(var(--d,0s)*var(--speed))}
+body.ready .layer{transform:none}
+.px{position:absolute;inset:-3% -3% 0;will-change:transform}
+.px svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
+.sky{--rise:0px;background:linear-gradient(180deg,#e8ebd8 0%,#f3eedb 38%,#f8eccd 62%,#f6dfb2 82%,#f2d29d 100%)}
+.sun{--rise:40px;--d:.15s}
+.sun .px::before{content:"";position:absolute;left:78%;top:44%;width:min(34vw,460px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#f6d58e 0 10%,rgba(244,206,128,.55) 15%,rgba(241,196,107,.2) 34%,transparent 62%)}
+.clouds{--d:.25s;--rise:16px}
+.cloud{position:absolute;height:var(--h);width:calc(var(--h)*3.2);left:0;top:var(--y);animation:drift var(--dur) linear infinite;animation-delay:var(--dl)}
+.cloud::before,.cloud::after,.cloud span{content:"";position:absolute;border-radius:50%;background:radial-gradient(circle at 50% 35%,#fffdf6 0 55%,#f1e8d0 75%,rgba(241,232,208,0) 76%)}
+.cloud::before{left:4%;top:28%;width:42%;height:72%}.cloud::after{left:30%;top:0;width:46%;height:100%}.cloud span{left:62%;top:30%;width:36%;height:68%}
+@keyframes drift{from{transform:translate3d(-40vw,0,0)}to{transform:translate3d(120vw,0,0)}}
+.m1{--d:.35s}.m2{--d:.45s}.m3{--d:.55s}.m4{--d:.7s}.reeds{--d:.8s;--rise:50px}
+.island{--d:.6s;--rise:40px}
+.isl{position:absolute;left:84%;top:16%;width:clamp(96px,11vw,190px);transform:translateX(-50%)}
+.isl svg{position:static;display:block;width:100%;height:auto}
+.isl .bob{animation:bob 8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px) rotate(-.6deg)}}
+.isl .fall{stroke-dasharray:6 10;animation:fall 1.6s linear infinite}
+@keyframes fall{to{stroke-dashoffset:-32}}
+.birds{--d:.9s;--rise:0px}
+.flock{position:absolute;top:var(--y);left:0;animation:fly var(--dur) linear infinite;animation-delay:var(--dl)}
+.flock svg{position:absolute;width:var(--s,18px);height:calc(var(--s,18px)*.5);overflow:visible;animation:flap .9s ease-in-out infinite alternate}
+.flock path{stroke:#6f5b45;stroke-width:1.6;fill:none;stroke-linecap:round}
+@keyframes fly{from{transform:translate3d(-12vw,0,0)}to{transform:translate3d(112vw,-6vh,0)}}
+@keyframes flap{to{transform:scaleY(.35)}}
+.shim{position:absolute;inset:0;animation:shim var(--t) ease-in-out infinite;animation-delay:var(--dl)}
+.shim svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
+@keyframes shim{50%{opacity:.2}}
+.wind{position:absolute;inset:0;transform-origin:50% 100%;animation:wind var(--t) ease-in-out infinite alternate;animation-delay:var(--dl)}
+.wind svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
+@keyframes wind{from{transform:skewX(-1.6deg)}to{transform:skewX(1.8deg)}}
+.leaves{--rise:0px;--d:1s;pointer-events:none}
+.leaf{position:absolute;top:-6%;left:var(--x);width:var(--s);animation:leafFall var(--dur) linear infinite;animation-delay:var(--dl)}
+.leaf svg{display:block;width:100%;animation:leafSpin var(--spin) ease-in-out infinite alternate}
+@keyframes leafFall{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--dx),112vh,0)}}
+@keyframes leafSpin{from{transform:rotate(-40deg) translateX(-14px)}to{transform:rotate(50deg) translateX(14px)}}
+/* torn paper edge where the scene meets the page */
+.torn{position:absolute;left:0;right:0;bottom:-1px;height:46px;z-index:1;pointer-events:none}
+.torn svg{width:100%;height:100%;display:block}
+
+.hero-copy{position:relative;z-index:2;text-align:center;padding:clamp(112px,16vh,160px) 20px 96px;max-width:1000px;margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:700 12px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--olive);margin-bottom:18px}
+.eyebrow::before,.eyebrow::after{content:"";width:26px;height:1.5px;background:currentColor;opacity:.5}
+h1{font:600 clamp(48px,7.6vw,104px)/.95 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.w{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(36%);transition:opacity calc(1s*var(--speed)) ease,filter calc(1s*var(--speed)) ease,transform calc(1.2s*var(--speed)) var(--ease);transition-delay:calc((.35s + var(--wi)*.08s)*var(--speed))}
+body.ready .w{opacity:1;filter:none;transform:none}
+.sub{color:var(--ink-2);font-size:clamp(16px,1.5vw,18.5px);font-weight:500;max-width:600px;margin:18px auto 0}
+.reveal-late{opacity:0;transform:translateY(12px);transition:opacity calc(.9s*var(--speed)) ease,transform calc(1.1s*var(--speed)) var(--ease);transition-delay:calc(var(--d,1.1s)*var(--speed))}
+body.ready .reveal-late{opacity:1;transform:none}
+body.searching .hero-copy h1,body.searching .hero-copy .sub,body.searching .cta-row,body.searching .eyebrow,body.searching .try{display:none}
+body.searching .hero-copy{padding-top:110px}
+
+.search{max-width:680px;margin:30px auto 0}
+.search-box{display:flex;align-items:center;gap:10px;padding:7px 7px 7px 20px;border-radius:999px;background:var(--paper-2);box-shadow:var(--shadow),inset 0 0 0 1px var(--paper-4);transition:box-shadow .3s}
+.search-box:focus-within{box-shadow:var(--shadow),inset 0 0 0 2px var(--olive)}
+.search-box>svg.i{color:var(--ink-3);width:20px;height:20px}
+#q{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink);font:600 16.5px var(--sans);padding:11px 0}
+#q::placeholder{color:#77624c}
+.try{margin-top:12px;font-size:14px;color:var(--ink-2);font-weight:600}
+.try button{color:var(--rust);text-decoration:underline;text-decoration-color:rgba(164,83,43,.35);text-underline-offset:3px;font-weight:700;white-space:nowrap}
+.try button:hover{text-decoration-color:var(--rust)}
+/* the "works with any AI" strip: visible on the first screen */
+.works{margin:22px auto 0;max-width:860px;padding:14px 16px 16px;border-radius:var(--r-l);background:rgba(252,249,241,.82);box-shadow:var(--shadow),inset 0 0 0 1px var(--paper-4)}
+.works-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;font-size:14px;color:var(--ink);margin-bottom:10px}
+.works-head b{display:inline-flex;align-items:center;gap:6px;font-weight:700;white-space:nowrap}
+.works-head>span{color:var(--ink-3);font-weight:600}
+.works-row{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.wk{display:flex;align-items:center;gap:7px;padding:7px 13px 7px 8px;border-radius:999px;background:var(--paper-2);box-shadow:inset 0 0 0 1px var(--paper-4);font-size:13.5px;font-weight:700;color:var(--ink-2);transition:background .2s,box-shadow .2s,color .2s;white-space:nowrap}
+.wk .wi{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--paper-3)}
+.wk .wi svg.i{width:13px;height:13px}
+.wk:hover{box-shadow:inset 0 0 0 1.5px var(--sage-4);color:var(--ink)}
+.wk.on{background:var(--olive);color:var(--paper-2);box-shadow:none}
+.wk.on .wi{background:rgba(255,255,255,.2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font:700 14.5px var(--sans);transition:transform .3s var(--ease),box-shadow .3s,background .25s;white-space:nowrap} /* tip 5: one line */
+.btn svg.i{width:16px;height:16px}
+.btn[disabled]{opacity:.7;cursor:default}
+.btn-primary{background:var(--olive);color:var(--paper-2);box-shadow:0 10px 24px -12px rgba(82,90,36,.7)}
+.btn-primary:not([disabled]):hover{background:var(--olive-d);transform:translateY(-2px)}
+.btn-rust{background:var(--rust);color:var(--paper-2);box-shadow:0 10px 24px -12px rgba(125,61,31,.7)}
+.btn-rust:not([disabled]):hover{background:var(--rust-d);transform:translateY(-2px)}
+.btn-line{background:var(--paper-2);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--paper-4)}
+.btn-line:hover{box-shadow:inset 0 0 0 1.5px var(--ink-3)}
+.cta-row{margin-top:24px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+
+/* ── marquee with soft edges ── */
+.marquee{position:relative;overflow:hidden;padding:8px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq-track{display:flex;gap:10px;width:max-content;animation:mq 80s linear infinite}
+.marquee:hover .mq-track{animation-play-state:paused}
+@keyframes mq{to{transform:translate3d(-50%,0,0)}}
+.mq-item{display:flex;align-items:center;gap:8px;padding:8px 15px;border-radius:999px;background:var(--paper-2);box-shadow:inset 0 0 0 1px var(--paper-4);color:var(--ink-2);font-size:14px;font-weight:600;white-space:nowrap}
+.mq-item:hover{color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink-3)}
+.mq-item .dot{width:8px;height:8px;border-radius:50%;background:var(--rc)}
+body.searching .marquee{display:none}
+
+/* ── sections: one left edge for everything (tip 1) ── */
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+section{padding:72px 0 12px}
+.sec-head{margin-bottom:26px;max-width:680px}
+.kicker{display:block;font:700 12px var(--mono);letter-spacing:.18em;color:var(--olive);text-transform:uppercase;margin-bottom:8px}
+.sec-head h2{font:600 clamp(34px,4.2vw,52px)/1.02 var(--serif);color:var(--ink)}
+.sec-head h2 em{color:var(--rust)}
+.sec-head p{color:var(--ink-2);font-size:15.5px;margin-top:10px}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .9s ease,transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+body.searching .home{display:none}
+#results-sec{display:none;padding-top:30px;min-height:60vh}
+body.searching #results-sec{display:block}
+
+/* sage band with torn edges, like a page from a picture book */
+.band{position:relative;margin:56px 0 0;padding:70px 0 70px;background:var(--sage-3) var(--grain)}
+.band::before,.band::after{content:"";position:absolute;left:0;right:0;height:28px;background:var(--sage-3);-webkit-mask:var(--tear) center/100% 100% no-repeat;mask:var(--tear) center/100% 100% no-repeat}
+.band::before{top:-27px}
+.band::after{bottom:-27px;transform:scaleY(-1)}
+:root{--tear:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 28' preserveAspectRatio='none'%3E%3Cpath d='M0 28 L0 14 L40 9 L70 16 L120 7 L170 13 L215 5 L260 15 L310 10 L360 18 L410 8 L455 14 L500 6 L560 15 L610 9 L655 17 L700 7 L760 13 L810 5 L860 14 L910 10 L960 18 L1010 8 L1060 15 L1110 6 L1160 12 L1200 9 L1200 28Z' fill='%23000'/%3E%3C/svg%3E")}
+.band .sec-head h2,.band .sec-head p{color:#2f3a1e}
+.band .kicker{color:#3e4a28}
+
+/* region tiles: little painted landscapes */
+.regions{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.region{position:relative;height:200px;border-radius:var(--r-l);overflow:hidden;text-align:left;isolation:isolate;background:linear-gradient(180deg,var(--paper-2) 0%,var(--c1) 100%);box-shadow:var(--shadow-s),inset 0 0 0 1px var(--paper-4)}
+.region.rv{transition:opacity .9s ease,transform .6s var(--ease),box-shadow .5s}
+.region svg.land{position:absolute;left:0;right:0;bottom:0;width:100%;height:66%;z-index:-1;transition:transform .8s var(--ease)}
+.region:hover{transform:translateY(-5px);box-shadow:var(--shadow-l),inset 0 0 0 1px var(--paper-4)}
+.region:hover svg.land{transform:translateY(-6px) scale(1.03)}
+.region .sunlet{position:absolute;right:16%;top:18%;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle,var(--ochre-2) 0 38%,rgba(241,207,134,.35) 58%,transparent 72%);z-index:-1;transition:transform .8s var(--ease)}
+.region:hover .sunlet{transform:translateY(-8px)}
+.region .r-ic{position:absolute;left:18px;top:18px;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--paper-2);color:var(--c2);box-shadow:var(--shadow-s)}
+.region .r-txt{position:absolute;left:18px;right:18px;bottom:16px;color:var(--paper-2)}
+.region h3{font:700 28px/1.05 var(--serif)}
+.region p{font-size:13.5px;font-weight:600;opacity:.95}
+.region .done{position:absolute;right:14px;top:16px;font:700 12px var(--mono);background:var(--paper-2);color:var(--ochre-d);padding:4px 10px;border-radius:99px;display:flex;gap:5px;align-items:center;box-shadow:var(--shadow-s)}
+.region .done svg{width:13px;height:13px}
+
+/* game cards */
+.games{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px}
+.game{position:relative;padding:26px;border-radius:var(--r-l);overflow:hidden;text-align:left;background:var(--paper-2);box-shadow:var(--shadow);min-height:260px;display:flex;flex-direction:column;transition:transform .5s var(--ease),box-shadow .5s}
+.game:hover{transform:translateY(-5px);box-shadow:var(--shadow-l)}
+.game>*{position:relative;z-index:1}
+.game h3{font:700 34px/1.02 var(--serif);margin:auto 0 6px;color:var(--ink)}
+.game p{color:var(--ink-2);font-size:14.5px}
+.game .tagx{font:700 12px var(--mono);letter-spacing:.16em;color:var(--rust);text-transform:uppercase}
+.game .art{position:absolute;right:-6px;top:-4px;width:58%;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent)}
+.game .go{margin-top:16px;display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:14.5px;color:var(--olive)}
+.game .go svg{transition:transform .3s var(--ease)}
+.game:hover .go svg{transform:translateX(4px)}
+.game .mini-cards{position:absolute;right:30px;top:24px;display:flex;z-index:0}
+.mini-cards span{width:46px;height:64px;border-radius:9px;background:var(--sage-3);margin-left:-18px;box-shadow:0 10px 20px -8px rgba(96,66,34,.45),inset 0 0 0 2px var(--paper-2);transform:rotate(var(--r));transition:transform .5s var(--ease)}
+.game:hover .mini-cards span{transform:rotate(calc(var(--r)*1.8)) translateY(-4px)}
+.mini-cards span:nth-child(2){background:var(--ochre-2)}
+.mini-cards span:nth-child(3){background:var(--rust-2)}
+
+/* skill cards: rarity in words + colour (tip 14) */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;padding:20px;border-radius:var(--r-l);background:var(--paper-2);box-shadow:var(--shadow-s),inset 0 0 0 1px var(--paper-4);transition:transform .45s var(--ease),box-shadow .45s;animation:cardIn .7s var(--ease) both;animation-delay:calc(min(var(--i),10)*55ms)}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px)}}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow),inset 0 0 0 1px var(--paper-4)}
+.card.legendary{box-shadow:var(--shadow-s),inset 0 0 0 2px var(--ochre-2)}
+.card.legendary::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;background:conic-gradient(from var(--a),transparent 0 70%,var(--ochre) 85%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;animation:spin 5s linear infinite;animation-play-state:paused}
+.card.legendary:hover::before{opacity:1;animation-play-state:running}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.card.epic{box-shadow:var(--shadow-s),inset 0 0 0 2px var(--rust-2)}
+.card.rare{box-shadow:var(--shadow-s),inset 0 0 0 2px var(--sage-3)}
+.c-top{display:flex;gap:13px;align-items:flex-start}
+.c-icon{width:46px;height:46px;border-radius:14px;flex:none;display:grid;place-items:center;background:var(--c1);color:var(--c2)}
+.c-icon svg.i{width:21px;height:21px;stroke-width:2}
+.c-title{min-width:0;flex:1}
+.c-title h3{font:700 17px/1.3 var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.c-title small{color:var(--ink-3);font-size:13px;font-weight:600;display:flex;gap:6px;align-items:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rank{font:700 12px var(--mono);color:var(--paper-2);background:var(--ink-3);border-radius:7px;padding:1px 7px;flex:none}
+.rank.r1{background:var(--rust)}
+.rar{display:inline-flex;align-items:center;gap:5px;font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rc);margin-bottom:12px}
+.rar svg.i{width:13px;height:13px}
+.save{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:var(--ink-3);transition:color .2s,background .2s;flex:none}
+.save:hover{color:var(--rust);background:var(--rust-1)}
+.save.on{color:var(--rust)}.save.on svg{fill:var(--rust)}
+.save.pop{animation:pop .45s var(--ease)}
+@keyframes pop{40%{transform:scale(1.3)}}
+.why{display:flex;gap:8px;align-items:flex-start;margin:13px 0 -3px;padding:9px 12px;border-radius:12px;background:var(--ochre-1);color:#5c4210;font-size:14px;font-weight:600;line-height:1.45}
+.why svg.i{width:15px;height:15px;margin-top:3px;color:var(--ochre-d)}
+.c-desc{color:var(--ink-2);font-size:14.5px;margin:13px 0 15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px}
+.pill{font:700 12px var(--sans);padding:3px 10px;border-radius:99px;background:var(--paper-3);color:var(--ink-2);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.pill svg.i{width:12px;height:12px}
+.pill.cat{background:var(--c1);color:var(--c2)}
+.pill.off{background:var(--sage-1);color:var(--sage-6)}
+.pill.d-Beginner{background:var(--sage-1);color:var(--sage-6)}.pill.d-Intermediate{background:var(--ochre-1);color:#6e4d0f}.pill.d-Advanced{background:var(--rust-1);color:var(--rust-d)}
+.actions{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:7px}
+.act{font:700 13px var(--sans);padding:10px 6px;border-radius:12px;background:var(--paper-2);box-shadow:inset 0 0 0 1.5px var(--paper-4);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px;transition:box-shadow .25s,background .25s;white-space:nowrap;overflow:hidden}
+.act svg.i{width:15px;height:15px}
+.act:hover{box-shadow:inset 0 0 0 1.5px var(--ink-3)}
+.act.use{background:var(--olive);color:var(--paper-2);box-shadow:none}
+.act.use:hover{background:var(--olive-d)}
+.more{display:flex;justify-content:center;margin:28px 0}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:22px}
+.sel{appearance:none;background:var(--paper-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236f5b45' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;box-shadow:inset 0 0 0 1.5px var(--paper-4);border:0;color:var(--ink);font:600 14px var(--sans);padding:9px 34px 9px 14px;border-radius:12px;cursor:pointer}
+.sel:hover{box-shadow:inset 0 0 0 1.5px var(--ink-3)}
+.res-count{color:var(--ink-2);font-size:14px;font-weight:600;margin-left:auto}
+.res-count b{color:var(--ink)}
+.empty{text-align:center;padding:56px 20px;border-radius:var(--r-l);background:var(--paper-2);box-shadow:inset 0 0 0 1.5px var(--paper-4);color:var(--ink-2)}
+.empty h3{font:700 30px var(--serif);color:var(--ink);margin:10px 0 6px}
+.empty svg.i{width:30px;height:30px;color:var(--rust)}
+.empty .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.chip{padding:7px 14px;border-radius:999px;background:var(--paper-3);color:var(--ink);font-size:14px;font-weight:600}
+.chip:hover{background:var(--paper-4)}
+.skeleton{height:230px;border-radius:var(--r-l);background:linear-gradient(90deg,var(--paper-3),var(--paper-2),var(--paper-3));background-size:200% 100%;animation:sk 1.6s ease-in-out infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.scan{grid-column:1/-1;text-align:center;padding:50px 0}
+.orbit{width:60px;height:60px;margin:0 auto 18px;border-radius:50%;border:3px solid var(--paper-4);border-top-color:var(--olive);animation:rot 1.1s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.scan p{font:600 28px var(--serif);color:var(--ink)}
+.scan-steps{display:grid;gap:5px;justify-items:center;margin-top:12px;font-size:14px;font-weight:600;color:var(--ink-3)}
+.scan-steps span{opacity:.45;animation:step 4.5s infinite}
+.scan-steps span:nth-child(2){animation-delay:1.5s}.scan-steps span:nth-child(3){animation-delay:3s}
+@keyframes step{0%,100%{opacity:.45}10%,30%{opacity:1;color:var(--olive)}}
+
+.link-btn{font:inherit;color:var(--rust);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.link-btn:hover{color:var(--rust-d)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.how>div{padding:26px;border-radius:var(--r-l);background:var(--paper-2);box-shadow:var(--shadow-s),inset 0 0 0 1px var(--paper-4)}
+.how span{font:700 44px/1 var(--serif);color:var(--rust);display:block;margin-bottom:10px}
+.how b{font:700 16.5px var(--sans);display:block;margin-bottom:4px}
+.how p{color:var(--ink-2);font-size:14.5px}
+footer{padding:80px 0 60px;color:var(--ink-3);font-size:14px;font-weight:600;text-align:center}
+footer a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+footer .logo{justify-content:center;margin-bottom:14px}
+
+/* ── drawer + modal ── */
+.scrim{position:fixed;inset:0;z-index:70;background:rgba(51,38,27,.42);opacity:0;pointer-events:none;transition:opacity .4s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:80;width:min(590px,100vw);background:var(--paper) var(--grain);box-shadow:var(--shadow-l);transform:translate3d(102%,0,0);transition:transform .6s var(--ease);overflow-y:auto;overscroll-behavior:contain}
+.drawer.open{transform:none}
+.d-hero{position:relative;padding:30px 30px 24px;overflow:hidden;background:linear-gradient(180deg,var(--paper-2),var(--c1))}
+.d-hero svg.land{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;opacity:.35;pointer-events:none}
+.d-hero>*{position:relative}
+.d-close{position:absolute!important;top:16px;right:16px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--paper-2);box-shadow:var(--shadow-s),inset 0 0 0 1px var(--paper-4);z-index:3;color:var(--ink)}
+.d-close:hover{box-shadow:var(--shadow),inset 0 0 0 1px var(--ink-3)}
+.d-hero .c-icon{width:58px;height:58px;border-radius:17px;margin-bottom:14px;background:var(--paper-2)}
+.d-hero h2{font:700 42px/1.02 var(--serif);word-break:break-word;color:var(--ink)}
+.d-hero .by{color:var(--ink-2);font-size:14px;font-weight:600;margin:6px 0 14px}
+.d-hero .meta{margin:0}
+.d-body{padding:6px 30px 44px}
+.blk{padding:20px 0;border-bottom:1.5px solid var(--paper-4)}
+.blk:last-child{border:0}
+.blk h4{font:700 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--olive);margin-bottom:9px;display:flex;align-items:center;gap:8px}
+.blk h4 svg.i{width:15px;height:15px}
+.blk p{color:var(--ink);font-size:15px}
+.hint{color:var(--ink-2);font-size:14px;margin-top:8px}
+.taglist{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.install{border-radius:var(--r-l);padding:18px;background:var(--paper-2);box-shadow:var(--shadow-s),inset 0 0 0 1.5px var(--sage-3)}
+.agent-row{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:12px;scrollbar-width:thin}
+.agent-row button{flex:none;display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:11px;background:var(--paper-3);font-size:13px;font-weight:700;color:var(--ink-2);transition:background .2s,color .2s}
+.agent-row button svg.i{width:14px;height:14px}
+.agent-row button:hover{background:var(--paper-4);color:var(--ink)}
+.agent-row button.on{background:var(--olive);color:var(--paper-2)}
+.install-for{font-size:14px;font-weight:600;color:var(--ink-2);margin-bottom:8px}
+.install-for b{color:var(--ink)}
+.steps{list-style:none;counter-reset:s;display:grid;gap:14px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:11px;font-size:14.5px;color:var(--ink)}
+.steps li::before{content:counter(s);width:27px;height:27px;border-radius:9px;display:grid;place-items:center;font:700 13px var(--mono);background:var(--sage-1);color:var(--sage-6)}
+.steps li>div{min-width:0}
+.code{position:relative;margin-top:8px;border-radius:13px;background:#2f251b;overflow:hidden}
+.code pre{font-size:13px;line-height:1.65;color:#f5ecd8;padding:12px 52px 12px 14px;white-space:pre-wrap;word-break:break-all}
+.copy{position:absolute;top:7px;right:7px;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.1);color:#f5ecd8;transition:background .2s}
+.copy:hover{background:rgba(255,255,255,.2)}
+.copy.ok{background:var(--sage-5)}
+.scope{display:flex;gap:6px;margin:0 0 12px;font-size:13.5px;font-weight:600;color:var(--ink-2);align-items:center;flex-wrap:wrap}
+.scope button{padding:5px 11px;border-radius:9px;background:var(--paper-3);font-size:13px;font-weight:700;color:var(--ink-2)}
+.scope button.on{background:var(--sage-2);color:var(--sage-6)}
+.note{display:flex;gap:9px;font-size:14px;color:var(--ink-2);padding:11px 13px;border-radius:12px;background:var(--paper-3);margin-top:12px}
+.note svg.i{width:16px;height:16px;flex:none;margin-top:3px;color:var(--ochre-d)}
+.note a,a.u{color:var(--rust);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.d-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.d-links .btn{padding:11px 12px;font-size:13.5px;border-radius:13px}
+
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:14px;pointer-events:none}
+.modal-card{pointer-events:auto;position:relative;width:min(920px,100%);max-height:calc(100svh - 28px);overflow-y:auto;border-radius:28px;background:var(--paper) var(--grain);box-shadow:var(--shadow-l);transform:translate3d(0,24px,0) scale(.97);opacity:0;transition:transform .55s var(--ease),opacity .4s;overscroll-behavior:contain}
+.modal.open .modal-card{transform:none;opacity:1}
+.modal:not(.open) .modal-card{pointer-events:none}
+.mm-head{position:relative;text-align:center;padding:34px 30px 24px;overflow:hidden;background:linear-gradient(180deg,var(--paper-2),var(--c1))}
+.mm-head svg.land{position:absolute;left:0;right:0;bottom:0;width:100%;height:55%;opacity:.3;pointer-events:none}
+.mm-head>*{position:relative}
+.mm-head h2{font:700 clamp(32px,4vw,46px)/1.02 var(--serif);color:var(--ink)}
+.mm-head p{color:var(--ink-2);font-weight:600;margin-top:6px}
+.stepper{display:flex;justify-content:center;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.stepper span{display:flex;align-items:center;gap:6px;font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);padding:5px 12px;border-radius:99px;background:var(--paper-2);box-shadow:inset 0 0 0 1px var(--paper-4)}
+.stepper span svg.i{width:12px;height:12px}
+.stepper span.on{color:var(--paper-2);background:var(--olive);box-shadow:none}
+.stepper span.done{color:var(--olive)}
+.mm-body{padding:22px 30px 30px}
+.goals{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.goal{display:flex;align-items:center;gap:14px;text-align:left;padding:16px 18px;border-radius:16px;background:var(--paper-2);box-shadow:var(--shadow-s),inset 0 0 0 1px var(--paper-4);transition:transform .35s var(--ease),box-shadow .3s;animation:cardIn .55s var(--ease) both;animation-delay:calc(var(--i)*60ms)}
+.goal:hover{box-shadow:var(--shadow),inset 0 0 0 1.5px var(--c2);transform:translateX(4px)}
+.goal .n{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 14px var(--mono);background:var(--c1);color:var(--c2);flex:none}
+.goal b{font:700 15.5px var(--sans);display:block;color:var(--ink)}
+.goal small{color:var(--ink-3);font-size:13px;font-weight:600}
+.goal .tick{margin-left:auto;color:var(--olive)}
+.agents-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.agents-grid .ag-opt{background:var(--paper-2);box-shadow:var(--shadow-s),inset 0 0 0 1px var(--paper-4);animation:cardIn .5s var(--ease) both;animation-delay:calc(var(--i)*40ms)}
+.agents-grid .ag-opt.on{background:var(--sage-1);box-shadow:var(--shadow-s),inset 0 0 0 2px var(--sage-4)}
+.mm-foot{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.back{position:absolute;top:16px;left:16px;z-index:3;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--paper-2);box-shadow:var(--shadow-s),inset 0 0 0 1px var(--paper-4)}
+
+/* card pack */
+.pack{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;perspective:1200px}
+.pcard{aspect-ratio:3/4.3;position:relative;cursor:pointer;animation:deal .6s var(--ease) both;animation-delay:calc(var(--i)*90ms)}
+@keyframes deal{from{opacity:0;transform:translateY(30px) rotate(-4deg)}}
+.pin{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s var(--ease)}
+.pcard.flipped .pin{transform:rotateY(180deg)}
+.pcard.waiting .pin{animation:hover 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*.2s)}
+@keyframes hover{50%{transform:translateY(-8px)}}
+.pface{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:var(--shadow),inset 0 0 0 1px var(--paper-4)}
+.pback{background:radial-gradient(circle at 50% 36%,var(--ochre-2),transparent 46%),linear-gradient(170deg,var(--sage-3),var(--sage-5));display:grid;place-items:center;box-shadow:var(--shadow),inset 0 0 0 5px var(--paper-2)}
+.pback svg{width:44%}
+.pfront{transform:rotateY(180deg);background:var(--paper-2);padding:14px 12px;display:flex;flex-direction:column;gap:7px;text-align:left}
+.pfront .c-icon{width:38px;height:38px;border-radius:11px}
+.pfront b{font:700 14.5px/1.25 var(--sans);word-break:break-word;color:var(--ink)}
+.pfront small{color:var(--ink-2);font-size:13px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.pfront .rar{margin:0;font-size:11.5px}
+.pfront .inst{margin-top:auto;font:700 12px var(--mono);color:var(--ink-3)}
+.pcard.legendary .pfront{box-shadow:var(--shadow),inset 0 0 0 2.5px var(--ochre)}
+.pcard.epic .pfront{box-shadow:var(--shadow),inset 0 0 0 2px var(--rust-3)}
+.pcard.rare .pfront{box-shadow:var(--shadow),inset 0 0 0 2px var(--sage-4)}
+.pcard.flipped.legendary::after{content:"";position:absolute;inset:-14px;border-radius:24px;background:radial-gradient(closest-side,rgba(241,207,134,.7),transparent);z-index:-1;animation:burst 1.4s ease-out both}
+@keyframes burst{from{opacity:0;transform:scale(.6)}30%{opacity:1}to{opacity:.45;transform:scale(1)}}
+.reward{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 20px;padding:10px 20px;border-radius:999px;width:fit-content;background:var(--ochre-1);color:#6e4d0f;font:700 13.5px var(--sans);letter-spacing:.05em;box-shadow:inset 0 0 0 1.5px var(--ochre-2);animation:rewardIn .8s var(--ease) both}
+@keyframes rewardIn{from{transform:scale(.6);opacity:0}}
+
+/* duel */
+.duel-top{display:flex;justify-content:center;gap:10px;margin-top:14px}
+.duel-top span{font:700 13px var(--mono);padding:6px 12px;border-radius:99px;background:var(--paper-2);color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--paper-4)}
+.duel-top b{color:var(--rust)}
+.duel{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch}
+.vs{align-self:center;font:italic 700 36px var(--serif);color:var(--rust)}
+.dcard{position:relative;text-align:left;padding:22px;border-radius:20px;background:var(--paper-2);box-shadow:var(--shadow),inset 0 0 0 1px var(--paper-4);display:flex;flex-direction:column;gap:10px;transition:transform .45s var(--ease),box-shadow .45s;animation:cardIn .55s var(--ease) both}
+.dcard:not([disabled]):hover{transform:translateY(-5px);box-shadow:var(--shadow-l),inset 0 0 0 2px var(--olive)}
+.dcard b{font:700 30px/1.02 var(--serif);color:var(--ink)}
+.dcard small{color:var(--ink-2);font-size:14px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.dcard .num{margin-top:auto;font:700 22px var(--mono);color:var(--ink)}
+.dcard .num em{font-style:normal;font-size:13px;color:var(--ink-3);margin-left:6px}
+.dcard .verdict{position:absolute;top:16px;right:16px;font:700 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:99px;display:none;align-items:center;gap:5px}
+.dcard .verdict svg.i{width:13px;height:13px}
+.dcard.win{box-shadow:var(--shadow),inset 0 0 0 2.5px var(--sage-5)}
+.dcard.win .verdict{display:inline-flex;background:var(--sage-1);color:var(--sage-6)}
+.dcard.lose{box-shadow:var(--shadow),inset 0 0 0 2px var(--rust-2)}
+.dcard.lose .verdict{display:inline-flex;background:var(--rust-1);color:var(--rust-d)}
+.duel-msg{text-align:center;margin-top:20px;min-height:32px;font:700 26px var(--serif);color:var(--ink)}
+
+/* deck */
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.badge{padding:14px 8px;border-radius:16px;text-align:center;background:var(--paper-2);box-shadow:inset 0 0 0 1px var(--paper-4)}
+.badge .bi{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;margin:0 auto 8px;background:var(--paper-3);color:var(--ink-3)}
+.badge.on .bi{background:var(--ochre-2);color:#5c4210;box-shadow:0 6px 16px -6px rgba(156,108,22,.6)}
+.badge b{font:700 13px var(--sans);display:block}
+.badge small{color:var(--ink-3);font-size:12px;font-weight:600;line-height:1.3;display:block;margin-top:2px}
+.badge:not(.on){opacity:.7}
+.xpbar{height:9px;border-radius:99px;background:var(--paper-3);overflow:hidden;margin:12px 0 6px}
+.xpbar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--ochre-2),var(--ochre));transition:width .9s var(--ease)}
+.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.dk{text-align:left;padding:12px;border-radius:14px;background:var(--paper-2);box-shadow:inset 0 0 0 1px var(--paper-4);display:flex;flex-direction:column;gap:4px;transition:box-shadow .25s,transform .3s var(--ease)}
+.dk:hover{box-shadow:var(--shadow),inset 0 0 0 1px var(--paper-4);transform:translateY(-2px)}
+.dk b{font:700 14px var(--sans)}
+.dk small{color:var(--ink-3);font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dk .rar{margin:0;font-size:11px}
+
+#toasts{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:300;display:grid;gap:8px;justify-items:center;pointer-events:none}
+.toast{display:flex;align-items:center;gap:10px;padding:11px 18px;border-radius:14px;background:var(--ink);color:var(--paper-2);box-shadow:var(--shadow-l);font-size:14.5px;font-weight:600;animation:toastIn .5s var(--ease) both}
+.toast svg.i{color:var(--ochre-2)}
+.toast .xpv{font:700 12.5px var(--mono);color:var(--ochre-2)}
+.toast.out{animation:toastOut .35s ease both}
+@keyframes toastIn{from{opacity:0;transform:translateY(14px)}}
+@keyframes toastOut{to{opacity:0;transform:translateY(8px)}}
+#fx{position:fixed;inset:0;z-index:250;pointer-events:none;display:none}
+/* quick guide: 4 short steps, skippable, shown once */
+.guide{position:fixed;inset:0;z-index:120;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:16px;background:rgba(51,38,27,.34);opacity:0;transition:opacity .45s ease}
+.guide.open{opacity:1}
+.guide[hidden]{display:none}
+.g-card{position:relative;width:min(470px,100%);padding:30px 30px 24px;border-radius:28px;background:var(--paper) var(--grain);box-shadow:var(--shadow-l);transform:translate3d(0,18px,0) scale(.97);transition:transform .6s var(--ease)}
+.guide.open .g-card{transform:none}
+.g-skip{position:absolute;top:16px;right:16px;padding:8px 14px;border-radius:999px;font:700 13.5px var(--sans);color:var(--ink-2);background:var(--paper-2);box-shadow:inset 0 0 0 1.5px var(--paper-4);transition:box-shadow .25s,color .25s}
+.g-skip:hover{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink-3)}
+.g-step{min-width:0;transition:opacity .3s ease,transform .4s var(--ease)}
+.g-step.swap{opacity:0;transform:translate3d(var(--dx,14px),0,0)}
+.g-art{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:var(--gb);color:var(--gc);margin:4px 0 18px;box-shadow:inset 0 0 0 1.5px rgba(51,38,27,.06)}
+.g-art svg.i{width:30px;height:30px}
+.g-card h3{font:700 30px/1.08 var(--serif);color:var(--rust-d);margin-bottom:10px;text-wrap:balance}
+.g-card p{color:var(--ink-2);font-size:15.5px;line-height:1.55}
+.g-ex{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
+.g-ex span{padding:6px 11px;border-radius:999px;background:var(--paper-2);box-shadow:inset 0 0 0 1px var(--paper-4);font:600 13px var(--sans);color:var(--ink)}
+.g-ex code{font:500 13px var(--mono);font-variant-numeric:slashed-zero;padding:8px 12px;border-radius:12px;background:var(--ink);color:var(--paper-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.g-foot{margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.g-dots{display:flex;gap:7px}
+.g-dots i{width:8px;height:8px;border-radius:99px;background:var(--paper-4);transition:width .4s var(--ease),background .3s}
+.g-dots i.on{width:24px;background:var(--olive)}
+.g-btns{display:flex;gap:8px}
+.g-btns .btn{padding:11px 18px}
+@media (max-width:420px){.g-card{padding:26px 20px 20px}.g-card h3{font-size:26px}}
+
+@media (max-width:900px){.games{grid-template-columns:1fr}.pack{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:720px){
+  .nl .lbl,.xp-txt,.agent-pill .chev{display:none}.xp{padding:4px}
+  nav{gap:6px;padding:12px 12px}.logo{font-size:22px;gap:7px}.logo svg{width:26px;height:26px}
+  .nl{padding:8px 8px}.agent-pill{padding:4px 10px 4px 4px;gap:6px}.agent-pill .ap-ic{width:28px;height:28px}.agent-pill .ap-txt small{display:none}.agent-pill .ap-txt b{font-size:13px}
+  .search-box{padding-left:14px}.search-box .btn span:last-child{display:none}.search-box .btn{padding:12px 14px}
+  #q{font-size:16px}
+  .works{padding:12px 10px 14px}.wk{font-size:13px;padding:6px 11px 6px 6px}
+  .actions{grid-template-columns:1fr 1fr}.act.use{grid-column:1/-1}
+  .d-hero,.d-body{padding-left:20px;padding-right:20px}
+  .mm-head,.mm-body{padding-left:16px;padding-right:16px}
+  .badges{grid-template-columns:repeat(2,1fr)}
+  .res-count{margin-left:0;width:100%;order:-1}
+  .filters .sel{flex:1 1 40%;min-width:0;font-size:13px}
+  .pack{grid-template-columns:repeat(2,1fr)}
+  .duel{grid-template-columns:1fr}.vs{justify-self:center}
+  .isl{top:10%;left:88%;width:76px}
+  .cta-row .btn{flex:1 1 auto}
+}
+@media (max-width:1000px){nav .nl .lbl{display:none}nav .nl{padding:8px 9px}}
+@media (max-width:560px){nav .logo{font-size:0;gap:0}nav .nl[href="#regions"]{display:none}}  /* Expedition stays one tap away in the hero */
+@media (max-width:370px){nav .nl[data-duel]{display:none}nav{gap:4px;padding:12px 10px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.layer,.w,.reveal-late,.rv{opacity:1!important;transform:none!important;filter:none!important}.splash{display:none}body.intro .frame{transform:none}}
+</style>
+</head>
+<body class="intro">
+<div class="splash" id="splash" aria-hidden="true"><div class="splash-logo" id="splash-logo"></div><div class="splash-sub">Real AI skills · any AI tool</div></div>
+<canvas id="fx"></canvas>
+
+<nav id="nav">
+  <a class="logo" href="#" data-home><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="22" cy="9" r="3.4" fill="#d99a2b"/><path d="M2 27 L11 13 L16 20 L21 12 L30 27Z" fill="#8c9e6a"/><path d="M2 27 L11 13 L14 17.5 L9 27Z" fill="#6b7d4c"/></svg>Skill Quest</a>
+  <div class="nav-links">
+    <a class="nl" href="#regions" data-home aria-label="Expedition"><span data-i="map"></span><span class="lbl">Expedition</span></a>
+    <button class="nl" data-duel aria-label="Install Duel"><span data-i="swords"></span><span class="lbl">Duel</span></button>
+    <button class="nl" data-collection aria-label="Your deck"><span data-i="layers"></span><span class="lbl">Deck</span><span class="count" id="saved-count" hidden>0</span></button>
+    <button class="nl" data-guide aria-label="How to use Skill Quest"><span data-i="circle-help"></span><span class="lbl">Guide</span></button>
+  </div>
+  <button class="agent-pill" data-agentmenu aria-haspopup="menu" aria-label="Choose which AI tool to install skills for"><span class="ap-ic" id="agent-ic"></span><span class="ap-txt"><small>Install for</small><b id="agent-name">Claude Code</b></span><span class="chev">▼</span></button>
+  <button class="xp" data-collection aria-label="Your progress">
+    <span class="lv" id="lv" style="--p:0"><span>1</span></span>
+    <span class="xp-txt"><b id="lv-name">Wanderer</b><small id="xp-num">0 XP</small></span>
+  </button>
+</nav>
+<div class="popover" id="agent-pop" role="menu"></div>
+
+<header class="hero" id="hero">
+  <div class="frame" id="frame">
+    <div class="scene" aria-hidden="true">
+      <div class="layer sky"></div>
+      <div class="layer sun"><div class="px" data-depth=".02"></div></div>
+      <div class="layer clouds"><div class="px" data-depth=".04" id="clouds"></div></div>
+      <div class="layer m1"><div class="px" data-depth=".06"><svg id="m1" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"></svg></div></div>
+      <div class="layer birds" id="birds"></div>
+      <div class="layer m2"><div class="px" data-depth=".1"><svg id="m2" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"></svg></div></div>
+      <div class="layer island"><div class="px" data-depth=".13"><div class="isl"><div class="bob" id="island"></div></div></div></div>
+      <div class="layer m3"><div class="px" data-depth=".18"><svg id="m3" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"></svg><div id="shim"></div></div></div>
+      <div class="layer m4"><div class="px" data-depth=".28"><svg id="m4" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"></svg></div></div>
+      <div class="layer reeds"><div class="px" data-depth=".42" id="reeds"></div></div>
+      <div class="layer leaves" id="leaves"></div>
+    </div>
+    <div class="hero-copy" id="hero-copy">
+      <div class="eyebrow reveal-late" style="--d:.2s">For Claude, Codex, Antigravity, Cursor &amp; more</div>
+      <h1 id="title">Your next <em>superpower</em> is one skill away.</h1>
+      <p class="sub reveal-late" style="--d:.95s">Discover real skills that make your AI smarter, faster and more capable. Search in plain words, or play your way to them.</p>
+      <form class="search reveal-late" style="--d:1.1s" id="search-form" autocomplete="off" role="search">
+        <div class="search-box">
+          <span data-i="search"></span>
+          <input id="q" type="search" placeholder="I want to edit YouTube videos…" aria-label="Describe what you want your AI to do">
+          <button class="btn btn-primary" type="submit"><span data-i="sparkles"></span><span>Search</span></button>
+        </div>
+        <div class="try" id="examples"></div>
+      </form>
+      <div class="works reveal-late" style="--d:1.25s" aria-label="Choose your AI tool">
+        <div class="works-head"><b><span data-i="sparkles"></span>Install for</b><span>works with every AI below, pick yours</span></div>
+        <div class="works-row" id="works-row"></div>
+      </div>
+      <div class="cta-row reveal-late" style="--d:1.4s">
+        <a class="btn btn-rust" href="#regions" data-home><span data-i="mountain"></span>Begin the expedition</a>
+        <button class="btn btn-line" data-duel><span data-i="swords"></span>Play Install Duel</button>
+      </div>
+    </div>
+    <div class="torn" aria-hidden="true"><svg viewBox="0 0 1200 46" preserveAspectRatio="none"><path d="M0 46 L0 30 L35 24 L80 33 L130 21 L175 29 L230 18 L280 30 L330 23 L385 34 L440 20 L490 28 L545 17 L600 31 L650 22 L705 33 L760 19 L815 27 L870 16 L925 29 L980 22 L1035 34 L1090 20 L1145 28 L1200 22 L1200 46Z" fill="#f7f1e3"/></svg></div>
+  </div>
+</header>
+
+<main>
+  <div class="marquee" id="marquee" aria-label="Trending skills"></div>
+
+  <div class="wrap">
+    <section id="results-sec">
+      <div class="filters">
+        <select class="sel" id="f-cat" aria-label="Region"><option value="">All regions</option></select>
+        <select class="sel" id="f-rar" aria-label="Rarity"><option value="">Any rarity</option><option value="legendary">Legendary</option><option value="epic">Epic</option><option value="rare">Rare</option><option value="common">Common</option></select>
+        <select class="sel" id="f-diff" aria-label="Difficulty"><option value="">Any difficulty</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+        <select class="sel" id="f-src" aria-label="Source"><option value="">All sources</option></select>
+        <select class="sel" id="f-sort" aria-label="Sort"><option value="rel">Best match</option><option value="stars">Most installed</option></select>
+        <span class="res-count" id="res-count"></span>
+      </div>
+      <div class="cards" id="results"></div>
+      <div class="more" id="more"></div>
+    </section>
+
+    <div class="home">
+      <section id="regions">
+        <div class="sec-head rv"><span class="kicker">The Expedition · choose a region</span><h2>Where does your journey <em>begin?</em></h2><p>Pick a region and a quest, choose your AI, then open a pack of real skills. Rarer cards are the ones more people install.</p></div>
+        <div class="regions" id="region-grid"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="home band" id="play">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="kicker">Play</span><h2>Games that teach you <em>skills</em></h2><p>Short, calm, and every round shows you something real you can install.</p></div>
+      <div class="games rv">
+        <button class="game" data-random-exp>
+          <svg class="art" viewBox="0 0 300 200" aria-hidden="true"><circle cx="212" cy="66" r="24" fill="#f1cf86"/><path d="M0 200 L70 92 L120 150 L170 72 L230 160 L300 102 L300 200Z" fill="#b3c194"/><path d="M0 200 L40 152 L100 186 L160 132 L220 182 L300 152 L300 200Z" fill="#8c9e6a"/></svg>
+          <span class="tagx">The Expedition</span><h3>Open a pack of skills</h3><p>A random region, a real quest, and five cards that flip to reveal their rarity.</p><span class="go">Start a random expedition <span data-i="arrow-right"></span></span>
+        </button>
+        <button class="game" data-duel>
+          <div class="mini-cards"><span style="--r:-8deg"></span><span style="--r:6deg"></span></div>
+          <span class="tagx">Install Duel</span><h3>Higher or lower</h3><p>Two real skills. Which one do more people install? Build a streak.</p><span class="go">Play a round <span data-i="arrow-right"></span></span>
+        </button>
+        <button class="game" data-collection>
+          <div class="mini-cards"><span style="--r:-10deg"></span><span style="--r:2deg"></span><span style="--r:12deg"></span></div>
+          <span class="tagx">Your deck</span><h3>Collect them all</h3><p>Every card you keep lands in your deck, with badges, levels and one command to install them all.</p><span class="go">Open my deck <span data-i="arrow-right"></span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap home">
+    <section>
+      <div class="sec-head rv"><span class="kicker">From the makers</span><h2>Official skills to <em>start with</em></h2><p>Published by Anthropic, HeyGen, Remotion and other tool makers.</p></div>
+      <div class="cards" id="featured"></div>
+    </section>
+    <section id="trending-sec">
+      <div class="sec-head rv"><span class="kicker">Trending</span><h2>Most installed <em>right now</em></h2><p>Live install counts from the open skills directory.</p></div>
+      <div class="cards" id="trending"></div>
+    </section>
+    <section>
+      <div class="sec-head rv"><span class="kicker">How it works</span><h2>Every search is a <em>live</em> web search</h2><p>New here? <button class="link-btn" data-guide>Take the 30-second guide</button></p></div>
+      <div class="how rv">
+        <div><span>i.</span><b>You describe it</b><p>Plain words are fine. Gemini works out what kind of skill you need.</p></div>
+        <div><span>ii.</span><b>We search the web</b><p>The open skills directory plus trusted GitHub repos, ranked by fit and real install counts.</p></div>
+        <div><span>iii.</span><b>Every result is checked</b><p>We open each skill's SKILL.md on GitHub. If it isn't real and installable right now, you never see it.</p></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <footer>
+      <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="22" cy="9" r="3.4" fill="#d99a2b"/><path d="M2 27 L11 13 L16 20 L21 12 L30 27Z" fill="#8c9e6a"/></svg>Skill Quest</div>
+      Every skill is a real <code>SKILL.md</code> in a public GitHub repo, checked live. Repos are third-party unless marked official, so read a skill before you install it.<br><br>
+      <a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">Claude Code skills</a> · <a href="https://developers.openai.com/codex/skills" target="_blank" rel="noopener">Codex skills</a> · <a href="https://antigravity.google/docs/skills" target="_blank" rel="noopener">Antigravity skills</a> · <a href="https://agentskills.io" target="_blank" rel="noopener">Agent Skills format</a>
+    </footer>
+  </div>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-modal="true" role="dialog" aria-label="Details"></aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modal-card" id="modal-card"></div></div>
+<div class="guide" id="guide" role="dialog" aria-modal="true" aria-labelledby="g-title" hidden>
+  <div class="g-card">
+    <button class="g-skip" data-gskip>Skip guide</button>
+    <span class="kicker" id="g-n">How to use · 1 of 4</span>
+    <div class="g-step" id="g-step"></div>
+    <div class="g-foot"><div class="g-dots" id="g-dots"></div><div class="g-btns"><button class="btn btn-line" data-gback id="g-back">Back</button><button class="btn btn-primary" data-gnext id="g-next">Next</button></div></div>
+  </div>
+</div>
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ═══ icons (Lucide, ISC licence, inlined) ═══ */
+const ICONS = {"arrow-left":"<path d=\"m12 19-7-7 7-7\" /><path d=\"M19 12H5\" />","arrow-right":"<path d=\"M5 12h14\" /><path d=\"m12 5 7 7-7 7\" />","award":"<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\" /><circle cx=\"12\" cy=\"8\" r=\"6\" />","bookmark":"<path d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\" />","bot":"<path d=\"M12 8V4H8\" /><rect width=\"16\" height=\"12\" x=\"4\" y=\"8\" rx=\"2\" /><path d=\"M2 14h2\" /><path d=\"M20 14h2\" /><path d=\"M15 13v2\" /><path d=\"M9 13v2\" />","briefcase":"<path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\" /><rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\" />","chart-column":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /><path d=\"M18 17V9\" /><path d=\"M13 17V5\" /><path d=\"M8 17v-3\" />","check":"<path d=\"M20 6 9 17l-5-5\" />","chevron-down":"<path d=\"m6 9 6 6 6-6\" />","clapperboard":"<path d=\"m12.296 3.464 3.02 3.956\" /><path d=\"M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z\" /><path d=\"M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" /><path d=\"m6.18 5.276 3.1 3.899\" />","circle-help":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\" /><path d=\"M12 17h.01\" />","clock":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M12 6v6l4 2\" />","code-xml":"<path d=\"m18 16 4-4-4-4\" /><path d=\"m6 8-4 4 4 4\" /><path d=\"m14.5 4-5 16\" />","compass":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\" />","copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" /><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" />","crown":"<path d=\"M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z\" /><path d=\"M5 21h14\" />","dice-5":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /><path d=\"M16 8h.01\" /><path d=\"M8 8h.01\" /><path d=\"M8 16h.01\" /><path d=\"M16 16h.01\" /><path d=\"M12 12h.01\" />","external-link":"<path d=\"M15 3h6v6\" /><path d=\"M10 14 21 3\" /><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\" />","eye":"<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /><circle cx=\"12\" cy=\"12\" r=\"3\" />","feather":"<path d=\"M14.086 18.412A2 2 0 0 1 12.67 19H5v-7.672a2 2 0 0 1 .586-1.414L11.75 3.75a6 6 0 1 1 8.49 8.49z\" /><path d=\"M16 8 2 22\" /><path d=\"M17.488 15H9\" />","flag":"<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\" />","flame":"<path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\" />","gem":"<path d=\"M10.5 3 8 9l4 13 4-13-2.5-6\" /><path d=\"M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z\" /><path d=\"M2 9h20\" />","git-branch":"<path d=\"M15 6a9 9 0 0 0-9 9V3\" /><circle cx=\"18\" cy=\"6\" r=\"3\" /><circle cx=\"6\" cy=\"18\" r=\"3\" />","hand":"<path d=\"M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2\" /><path d=\"M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2\" /><path d=\"M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8\" /><path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\" />","heart":"<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\" />","info":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M12 16v-4\" /><path d=\"M12 8h.01\" />","layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" /><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" /><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" />","lock":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /><path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />","map":"<path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\" /><path d=\"M15 5.764v15\" /><path d=\"M9 3.236v15\" />","megaphone":"<path d=\"M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z\" /><path d=\"M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14\" /><path d=\"M8 6v8\" />","microscope":"<path d=\"M6 18h8\" /><path d=\"M3 22h18\" /><path d=\"M14 22a7 7 0 1 0 0-14h-1\" /><path d=\"M9 14h2\" /><path d=\"M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z\" /><path d=\"M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3\" />","monitor":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\" /><line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\" /><line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\" />","moon":"<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />","mountain":"<path d=\"M9.895 2.553a1 1 0 0 0-1.777-.021l-.061.135-6 17A1 1 0 0 0 3 21h18a1 1 0 0 0 .942-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z\" />","package":"<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\" /><path d=\"M12 22V12\" /><polyline points=\"3.29 7 12 12 20.71 7\" /><path d=\"m7.5 4.27 9 5.15\" />","palette":"<path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\" /><circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\" /><circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\" /><circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\" /><circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />","play":"<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\" />","refresh-cw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /><path d=\"M21 3v5h-5\" /><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /><path d=\"M8 16H3v5\" />","repeat":"<path d=\"m17 2 4 4-4 4\" /><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\" /><path d=\"m7 22-4-4 4-4\" /><path d=\"M21 13v1a4 4 0 0 1-4 4H3\" />","rocket":"<path d=\"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5\" /><path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09\" /><path d=\"M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z\" /><path d=\"M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05\" />","scale":"<path d=\"M12 3v18\" /><path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\" /><path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\" /><path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\" /><path d=\"M7 21h10\" />","search":"<path d=\"m21 21-4.34-4.34\" /><circle cx=\"11\" cy=\"11\" r=\"8\" />","server-cog":"<path d=\"m10.852 14.772-.383.923\" /><path d=\"M13.148 14.772a3 3 0 1 0-2.296-5.544l-.383-.923\" /><path d=\"m13.148 9.228.383-.923\" /><path d=\"m13.53 15.696-.382-.924a3 3 0 1 1-2.296-5.544\" /><path d=\"m14.772 10.852.923-.383\" /><path d=\"m14.772 13.148.923.383\" /><path d=\"M4.5 10H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-.5\" /><path d=\"M4.5 14H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-.5\" /><path d=\"M6 18h.01\" /><path d=\"M6 6h.01\" /><path d=\"m9.228 10.852-.923-.383\" /><path d=\"m9.228 13.148-.923.383\" />","share-2":"<circle cx=\"18\" cy=\"5\" r=\"3\" /><circle cx=\"6\" cy=\"12\" r=\"3\" /><circle cx=\"18\" cy=\"19\" r=\"3\" /><line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\" /><line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\" />","shield-alert":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /><path d=\"M12 8v4\" /><path d=\"M12 16h.01\" />","shuffle":"<path d=\"m18 14 4 4-4 4\" /><path d=\"m18 2 4 4-4 4\" /><path d=\"M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22\" /><path d=\"M2 6h1.972a4 4 0 0 1 3.6 2.2\" /><path d=\"M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45\" />","sliders-horizontal":"<path d=\"M10 5H3\" /><path d=\"M12 19H3\" /><path d=\"M14 3v4\" /><path d=\"M16 17v4\" /><path d=\"M21 12h-9\" /><path d=\"M21 19h-5\" /><path d=\"M21 5h-7\" /><path d=\"M8 10v4\" /><path d=\"M8 12H3\" />","sparkle":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" />","sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" /><path d=\"M20 2v4\" /><path d=\"M22 4h-4\" /><circle cx=\"4\" cy=\"20\" r=\"2\" />","star":"<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z\" />","sun":"<circle cx=\"12\" cy=\"12\" r=\"4\" /><path d=\"M12 2v2\" /><path d=\"M12 20v2\" /><path d=\"m4.93 4.93 1.41 1.41\" /><path d=\"m17.66 17.66 1.41 1.41\" /><path d=\"M2 12h2\" /><path d=\"M20 12h2\" /><path d=\"m6.34 17.66-1.41 1.41\" /><path d=\"m19.07 4.93-1.41 1.41\" />","swords":"<path d=\"m13 19 6-6\" /><path d=\"M14.5 17.5 3.586 6.586A2 2 0 0 1 3 5.172V3h2.172a2 2 0 0 1 1.414.586L17.5 14.5\" /><path d=\"m14.828 6.172 2.586-2.586A2 2 0 0 1 18.828 3H21v2.172a2 2 0 0 1-.586 1.414l-2.586 2.586\" /><path d=\"m16 16 4 4\" /><path d=\"m19 21 2-2\" /><path d=\"m5 14 4 4\" /><path d=\"m5 21-2-2\" /><path d=\"M7.5 16.5 4 20\" />","target":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><circle cx=\"12\" cy=\"12\" r=\"6\" /><circle cx=\"12\" cy=\"12\" r=\"2\" />","terminal":"<path d=\"M12 19h8\" /><path d=\"m4 17 6-6-6-6\" />","trophy":"<path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\" /><path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\" /><path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\" /><path d=\"M4 22h16\" /><path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\" /><path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\" />","user":"<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" /><circle cx=\"12\" cy=\"7\" r=\"4\" />","wind":"<path d=\"M12.8 19.6A2 2 0 1 0 14 16H2\" /><path d=\"M17.5 8a2.5 2.5 0 1 1 2 4H2\" /><path d=\"M9.8 4.4A2 2 0 1 1 11 8H2\" />","workflow":"<rect width=\"8\" height=\"8\" x=\"3\" y=\"3\" rx=\"2\" /><path d=\"M7 11v4a2 2 0 0 0 2 2h4\" /><rect width=\"8\" height=\"8\" x=\"13\" y=\"13\" rx=\"2\" />","x":"<path d=\"M18 6 6 18\" /><path d=\"m6 6 12 12\" />","zap":"<path d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\" />"};
+ICONS.github = '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>';
+const ic = (n) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS.sparkles || ""}</svg>`;
+const hydrateIcons = (root = document) => root.querySelectorAll("[data-i]").forEach((el) => { el.innerHTML = ic(el.dataset.i); el.removeAttribute("data-i"); });
+
+/* ═══ regions & quests ═══ */
+const CATS = [
+  { id: "video", label: "Video Editing", icon: "clapperboard", c: ["#fbeed3", "#a4532b"], blurb: "Cut, caption, animate", goals: ["Edit videos faster", "Create cinematic videos", "Generate subtitles", "Automate video workflows", "Create social media content", "Make explainer videos"] },
+  { id: "web", label: "Web Development", icon: "code-xml", c: ["#d5ddc2", "#4c5a33"], blurb: "Ship sites and apps", goals: ["Build a website", "Build a React / Next.js app", "Test my web app", "Make my site faster"] },
+  { id: "design", label: "UI/UX Design", icon: "palette", c: ["#fbefe6", "#a4532b"], blurb: "Taste, polish, brand", goals: ["Make my UI look premium", "Apply a brand or theme", "Create posters and generative art", "Audit accessibility and UX"] },
+  { id: "agents", label: "AI Agents", icon: "bot", c: ["#e4e9d2", "#525a24"], blurb: "Build smarter agents", goals: ["Build an MCP server", "Build with an LLM API", "Plan and run multi-step work", "Create my own skill"] },
+  { id: "research", label: "Research", icon: "microscope", c: ["#dfe6cc", "#4c5a33"], blurb: "Find the signal", goals: ["Research what people are saying", "Read scientific papers", "Research competitors", "Analyse science data"] },
+  { id: "automation", label: "Automation", icon: "workflow", c: ["#f8ebc8", "#86590f"], blurb: "Hand off the chores", goals: ["Automate a browser", "Automate my business workflows", "Batch-process files", "Automate testing"] },
+  { id: "marketing", label: "Marketing", icon: "megaphone", c: ["#f6d6c0", "#7d3d1f"], blurb: "Grow and convert", goals: ["Improve SEO", "Write better copy", "Boost conversions", "Plan launches and emails", "Grow on social media"] },
+  { id: "data", label: "Data Analysis", icon: "chart-column", c: ["#dfe6cc", "#525a24"], blurb: "Spreadsheets to insight", goals: ["Analyse Excel files", "Make charts and dashboards", "Query databases", "Run statistics"] },
+  { id: "productivity", label: "Productivity", icon: "zap", c: ["#f8ebc8", "#526032"], blurb: "Docs, decks, notes", goals: ["Work with Word and PDF", "Make slide decks", "Organise my notes", "Write team updates"] },
+  { id: "writing", label: "Writing", icon: "feather", c: ["#f3e4d6", "#7d3d1f"], blurb: "Draft, edit, document", goals: ["Co-write documents", "Write technical docs", "Write blog posts", "Edit for clarity and tone"] },
+  { id: "devops", label: "DevOps", icon: "server-cog", c: ["#e4e2cf", "#4c5a33"], blurb: "Review, secure, ship", goals: ["Review my code", "Audit security", "Debug faster", "Deploy and ship"] },
+  { id: "business", label: "Business", icon: "briefcase", c: ["#f8ebc8", "#86590f"], blurb: "Strategy and growth", goals: ["Price my product", "Plan strategy", "Sell more", "Pitch investors"] },
+];
+const CAT = Object.fromEntries(CATS.map((c) => [c.id, c]));
+const catOf = (s) => CAT[s.category] || CAT.agents;
+const catVars = (id) => { const c = CAT[id] || CAT.agents; return `--c1:${c.c[0]};--c2:${c.c[1]}`; };
+const EXAMPLES = ["I want to edit YouTube videos", "I want my AI to analyse Excel files", "I want to create websites", "I want to build AI agents", "I want to automate my business", "I want to research competitors"];
+
+/* ═══ AI tools — ids and folders from the open skills CLI's agent table (vercel-labs/skills docs/agents.md) ═══ */
+const AGENTS = [
+  { id: "claude-code", short: "Claude", name: "Claude Code", icon: "terminal", cli: "claude-code", global: "~/.claude/skills", project: ".claude/skills", docs: "https://code.claude.com/docs/en/skills", sub: "Anthropic's coding agent" },
+  { id: "claude-ai", short: "Claude", name: "Claude.ai", icon: "monitor", docs: "https://support.claude.com/en/articles/12512180-using-skills-in-claude", sub: "Web and desktop app" },
+  { id: "codex", name: "Codex", icon: "code-xml", cli: "codex", global: "~/.agents/skills", project: ".agents/skills", docs: "https://developers.openai.com/codex/skills", sub: "OpenAI's coding agent" },
+  { id: "antigravity", name: "Antigravity", icon: "rocket", cli: "antigravity", global: "~/.gemini/config/skills", project: ".agents/skills", docs: "https://antigravity.google/docs/skills", sub: "Google's agent IDE" },
+  { id: "cursor", name: "Cursor", icon: "sparkle", cli: "cursor", global: "~/.agents/skills", project: ".agents/skills", docs: "https://cursor.com/docs/context/skills", sub: "AI code editor" },
+  { id: "gemini-cli", short: "Gemini", name: "Gemini CLI", icon: "sparkles", cli: "gemini-cli", global: "~/.agents/skills", project: ".agents/skills", docs: "https://geminicli.com/docs/cli/skills/", sub: "Google's terminal agent" },
+  { id: "github-copilot", short: "Copilot", name: "GitHub Copilot", icon: "github", cli: "github-copilot", global: "~/.agents/skills", project: ".agents/skills", docs: "https://docs.github.com/en/copilot/concepts/agents/about-agent-skills", sub: "Copilot agent mode" },
+  { id: "windsurf", name: "Windsurf", icon: "wind", cli: "windsurf", global: "~/.agents/skills", project: ".agents/skills", docs: "https://docs.windsurf.com/windsurf/cascade/skills", sub: "Cascade agent" },
+  { id: "opencode", name: "OpenCode", icon: "layers", cli: "opencode", global: "~/.agents/skills", project: ".agents/skills", docs: "https://opencode.ai/docs/skills", sub: "Open-source terminal agent" },
+];
+const AG = Object.fromEntries(AGENTS.map((a) => [a.id, a]));
+
+/* ═══ rarity = real install counts ═══ */
+const RAR = { legendary: ["Legendary", "#86590f", "crown"], epic: ["Epic", "#a4532b", "gem"], rare: ["Rare", "#526032", "sparkle"], common: ["Common", "#6f5b45", "sparkle"], relic: ["Official", "#526032", "check"], new: ["Uncharted", "#6f5b45", "compass"] };
+const rarityOf = (s) => s.installs >= 500000 ? "legendary" : s.installs >= 100000 ? "epic" : s.installs >= 10000 ? "rare" : s.installs > 0 ? "common" : s.official ? "relic" : "new";
+const rarHTML = (s, showCount = true) => { const r = RAR[rarityOf(s)]; return `<span class="rar" style="--rc:${r[1]}">${ic(r[2])}${r[0]}${showCount && s.installs ? ` · ${fmtNum(s.installs)} installs` : ""}</span>`; };
+
+/* ═══ state ═══ */
+const LS = "skillquest:v1";
+let saved0 = {}; try { saved0 = JSON.parse(localStorage.getItem(LS) || "{}"); } catch {}
+const st = Object.assign({ xp: 0, saved: [], savedData: {}, seen: [], missions: [], copied: [], copiedAgents: [], badges: [], scope: "personal", agent: "claude-code", bestStreak: 0, legend: 0 }, saved0);
+if (!AG[st.agent]) st.agent = "claude-code";
+const save = () => { try { localStorage.setItem(LS, JSON.stringify(st)); } catch {} };
+const LEVELS = [[0, "Wanderer"], [60, "Scout"], [160, "Pathfinder"], [320, "Ranger"], [560, "Sage"], [900, "Archmage"], [1400, "Legend"]];
+const BADGES = [
+  ["first", "First Discovery", "Open your first skill", "sparkles", () => st.seen.length >= 1],
+  ["mission", "Quest Complete", "Finish an expedition", "flag", () => st.missions.length >= 1],
+  ["install", "Ready to Install", "Copy an install command", "terminal", () => st.copied.length >= 1],
+  ["collector", "Collector", "Keep 5 cards", "layers", () => st.saved.length >= 5],
+  ["cartographer", "Cartographer", "Explore 4 regions", "map", () => new Set(st.missions.map((m) => m.split(":")[0])).size >= 4],
+  ["sharp", "Sharp Eye", "Duel streak of 5", "eye", () => st.bestStreak >= 5],
+  ["legend", "Legend Hunter", "Collect a Legendary", "crown", () => st.legend >= 1],
+  ["polyglot", "Polyglot", "Install for 2 different AIs", "shuffle", () => st.copiedAgents.length >= 2],
+];
+function level(xp = st.xp) {
+  const i = LEVELS.findLastIndex(([t]) => xp >= t), [t, name] = LEVELS[i], next = LEVELS[i + 1];
+  return { n: i + 1, name, pct: next ? ((xp - t) / (next[0] - t)) * 100 : 100, next: next ? next[0] : null };
+}
+function addXP(n, msg) {
+  const before = level().n;
+  st.xp += n; save(); renderXP();
+  if (msg) toast(msg, n);
+  const now = level();
+  if (now.n > before) setTimeout(() => { toast(`Level up! You're now ${/^[AEIOU]/.test(now.name) ? "an" : "a"} ${now.name}`, 0, "crown"); confetti(); }, 500);
+  checkBadges();
+}
+function checkBadges() {
+  for (const [id, name, , icon, test] of BADGES) if (!st.badges.includes(id) && test()) { st.badges.push(id); save(); setTimeout(() => toast(`Badge unlocked: ${name}`, 0, icon), 900); }
+}
+function renderXP() {
+  const l = level();
+  $("#lv").style.setProperty("--p", l.pct.toFixed(0)); $("#lv span").textContent = l.n;
+  $("#lv-name").textContent = l.name; $("#xp-num").textContent = `${st.xp} XP`;
+  const c = $("#saved-count"); c.hidden = !st.saved.length; c.textContent = st.saved.length;
+}
+
+/* ═══ helpers ═══ */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const safeUrl = (u) => (/^https:\/\/(github\.com|skills\.sh)\//.test(u || "") ? u : "#");
+const fmtNum = (n) => (n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1) + "M" : n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1) + "k" : String(n));
+const ACRO = new Set("ai api cli cro css csv docx gif html json mcp pdf pptx qa sdk seo sql ui ux xlsx yaml 3d adk".split(" "));
+const prettyName = (n) => n.replace(/[-_]+/g, " ").replace(/\b[\w.]+/g, (m) => ACRO.has(m.toLowerCase()) ? m.toUpperCase() : m[0].toUpperCase() + m.slice(1));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const rng = (seed) => () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+
+/* ═══ the painted landscape: original SVG, generated once from a fixed seed ═══ */
+function ridge(seed, base, amp, step, jag) {
+  const r = rng(seed), pts = []; let x = -60, up = true;
+  while (x <= 1680) {
+    const wave = Math.sin(x / 270 + seed) * .45 + Math.sin(x / 113 + seed * 1.7) * .3 + .55;
+    pts.push([x, base - amp * wave * (up ? 1 : .58) - r() * jag]);
+    x += step * (.55 + r() * .9); up = !up;
+  }
+  return pts;
+}
+const fillPath = (pts, bottom = 900) => `M-60,${bottom} L${pts.map((p) => `${p[0].toFixed(0)},${p[1].toFixed(0)}`).join(" L")} L1680,${bottom} Z`;
+const linePath = (pts) => `M${pts.map((p) => `${p[0].toFixed(0)},${p[1].toFixed(0)}`).join(" L")}`;
+const grad = (id, a, b) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+function paintScene() {
+  const mobile = innerWidth < 720;
+  const p1 = ridge(3, 640, 200, 80, 26), p2 = ridge(11, 700, 170, 95, 22), p3 = ridge(23, 770, 105, 120, 16), p4 = ridge(41, 850, 62, 170, 8);
+  $("#m1").innerHTML = `<defs>${grad("g1", "#e3e8d3", "#c6d0ae")}</defs><path d="${fillPath(p1)}" fill="url(#g1)"/>`;
+  $("#m2").innerHTML = `<defs>${grad("g2", "#c2cea3", "#8c9e6a")}${grad("haze2", "rgba(247,241,227,0)", "rgba(247,241,227,.45)")}</defs>
+    <path d="${fillPath(p2)}" fill="url(#g2)"/><path d="${linePath(p2)}" stroke="#fff6dc" stroke-opacity=".7" stroke-width="2" fill="none"/>
+    <rect x="0" y="620" width="1600" height="280" fill="url(#haze2)"/>`;
+  const r = rng(7), shim = ["", ""];
+  for (let i = 0; i < 22; i++) { const y = 800 + r() * 90, x = r() * 1600, w = 40 + r() * 160; shim[i % 2] += `<line x1="${x.toFixed(0)}" y1="${y.toFixed(0)}" x2="${(x + w).toFixed(0)}" y2="${y.toFixed(0)}" stroke="#fffaf0" stroke-opacity=".85" stroke-width="1.5" stroke-linecap="round"/>`; }
+  $("#m3").innerHTML = `<defs>${grad("lake", "#f6e4bd", "#b9c7a0")}${grad("g3", "#8c9e6a", "#6b7d4c")}</defs>
+    <rect x="0" y="770" width="1600" height="130" fill="url(#lake)"/><path d="${fillPath(p3, 795)}" fill="url(#g3)"/>`;
+  // shimmer: two static line sets whose layers fade in turn (composited opacity, no repaint)
+  $("#shim").innerHTML = shim.map((l, k) => `<div class="shim" style="--t:${4 + k * 1.3}s;--dl:-${k * 2}s"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">${l}</svg></div>`).join("");
+  const r4 = rng(19); let trees = "";
+  for (let i = 0; i < (mobile ? 16 : 34); i++) {
+    const x = r4() * 1600, k = p4.findIndex((p) => p[0] > x), a = p4[Math.max(0, k - 1)], b = p4[k] || a;
+    const y = a[1] + (b[1] - a[1]) * ((x - a[0]) / ((b[0] - a[0]) || 1)) + 6, h = 22 + r4() * 34;
+    trees += `<path d="M${x.toFixed(0)},${(y - h).toFixed(0)} L${(x + h * .28).toFixed(0)},${y.toFixed(0)} L${(x - h * .28).toFixed(0)},${y.toFixed(0)}Z"/>`;
+  }
+  $("#m4").innerHTML = `<defs>${grad("g4", "#5d6e40", "#45532c")}</defs><g fill="#4c5a33">${trees}</g><path d="${fillPath(p4)}" fill="url(#g4)"/>`;
+  const rr = rng(5); let blades = "";
+  for (let g = 0; g < 2; g++) {
+    let grp = "";
+    for (let i = 0; i < (mobile ? 26 : 50); i++) {
+      const x = rr() < .5 ? rr() * 420 : 1180 + rr() * 420, h = 90 + rr() * 210, lean = (rr() - .5) * 60;
+      grp += `<path d="M${x.toFixed(0)},905 Q${(x + lean * .4).toFixed(0)},${(905 - h * .6).toFixed(0)} ${(x + lean).toFixed(0)},${(905 - h).toFixed(0)} Q${(x + lean * .3 + 4).toFixed(0)},${(905 - h * .5).toFixed(0)} ${(x + 7).toFixed(0)},905Z"/>`;
+      if (rr() < .25) grp += `<ellipse cx="${(x + lean).toFixed(0)}" cy="${(905 - h + 6).toFixed(0)}" rx="4" ry="13" transform="rotate(${(lean / 4).toFixed(0)} ${(x + lean).toFixed(0)} ${(905 - h).toFixed(0)})"/>`;
+    }
+    // each group is its own layer that leans in the wind (composited skew, no repaint)
+    blades += `<div class="wind" style="--t:${(5 + g * 1.4).toFixed(1)}s;--dl:-${g * 1.7}s"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><g fill="${["#3f4a28", "#5a4632"][g]}">${grp}</g></svg></div>`;
+  }
+  $("#reeds").innerHTML = blades;
+  $("#island").innerHTML = `<svg viewBox="0 0 200 230" width="100%" aria-hidden="true">
+    <defs>${grad("rock", "#c9724a", "#7d3d1f")}${grad("grass", "#c6d3a4", "#8c9e6a")}${grad("spire", "#fffdf6", "#f1cf86")}
+      <radialGradient id="halo"><stop offset="0" stop-color="#fff3d6" stop-opacity=".9"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient></defs>
+    <circle class="glow" cx="104" cy="52" r="48" fill="url(#halo)"/>
+    <line class="fall" x1="146" y1="104" x2="146" y2="226" stroke="#fffaf0" stroke-opacity=".9" stroke-width="3" stroke-linecap="round"/>
+    <path d="M18 98 C40 92 160 90 184 100 L150 150 L120 205 L96 178 L70 196 L44 140Z" fill="url(#rock)"/>
+    <path d="M14 100 C30 84 170 82 188 100 C160 108 40 110 14 100Z" fill="url(#grass)"/>
+    <path d="M104 18 L114 58 L110 96 L98 96 L94 58Z" fill="url(#spire)"/>
+    <path d="M104 18 L114 58 L104 64Z" fill="#fff" opacity=".6"/>
+    <path d="M48 96 l8 -20 l8 20z M60 97 l6 -15 l6 15z M150 96 l9 -24 l9 24z M138 97 l6 -14 l6 14z" fill="#5d6e40"/></svg>`;
+  const rc = rng(31); let clouds = "";
+  for (let i = 0; i < (mobile ? 4 : 7); i++) clouds += `<div class="cloud" style="--h:${(40 + rc() * 70).toFixed(0)}px;--y:${(6 + rc() * 38).toFixed(0)}%;--dur:${(110 + rc() * 90).toFixed(0)}s;--dl:-${(rc() * 200).toFixed(0)}s;--o:${(.35 + rc() * .4).toFixed(2)}"><span></span></div>`;
+  $("#clouds").innerHTML = clouds;
+  const flock = (y, dur, dl, n, s) => { let b = ""; const rb = rng(n * 13); for (let i = 0; i < n; i++) b += `<svg style="left:${(i * 26 + rb() * 14).toFixed(0)}px;top:${(Math.abs(i - n / 2) * 9 + rb() * 8).toFixed(0)}px;--s:${s}px;animation-delay:-${rb().toFixed(2)}s" viewBox="0 0 20 10"><path d="M1 6 Q5 0 10 6 Q15 0 19 6"/></svg>`; return `<div class="flock" style="--y:${y}%;--dur:${dur}s;--dl:${dl}s">${b}</div>`; };
+  $("#birds").innerHTML = flock(24, 46, -8, 7, 18) + flock(16, 64, -40, 4, 13);
+  const rl = rng(53), leafCols = ["#d99a2b", "#e0843f", "#c9724a", "#b3c194"];
+  let lv = "";
+  for (let i = 0; i < (mobile ? 5 : 9); i++) {
+    const c = leafCols[i % 4];
+    lv += `<div class="leaf" style="--x:${(rl() * 96).toFixed(1)}%;--s:${(14 + rl() * 16).toFixed(0)}px;--dur:${(14 + rl() * 12).toFixed(1)}s;--dl:-${(rl() * 26).toFixed(1)}s;--dx:${((rl() - .5) * 30).toFixed(0)}vw;--spin:${(2.5 + rl() * 2).toFixed(1)}s"><svg viewBox="0 0 20 20"><path d="M10 1 C16 5 17 12 10 19 C3 12 4 5 10 1Z" fill="${c}"/><path d="M10 3 L10 18" stroke="rgba(80,50,20,.35)" stroke-width="1"/></svg></div>`;
+  }
+  $("#leaves").innerHTML = lv;
+}
+// a small landscape reused on region tiles, drawer and modal headers
+const LAND = (() => {
+  const a = ridge(9, 120, 70, 60, 8).map(([x, y]) => [x / 8, y / 4.5]), b = ridge(15, 170, 50, 80, 6).map(([x, y]) => [x / 8, y / 4.5]);
+  const f = (pts) => `M-8,200 L${pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" L")} L210,200 Z`;
+  return `<svg class="land" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="${f(a)}" fill="var(--c2)" opacity=".45" transform="translate(0,-14)"/><path d="${f(b)}" fill="var(--c2)" transform="translate(0,-22)"/></svg>`;
+})();
+
+/* ═══ opening + calm parallax (transform-only; one rAF loop that sleeps when idle) ═══ */
+function opening() {
+  const seen = sessionStorage.getItem("sq-intro");
+  try { sessionStorage.setItem("sq-intro", "1"); } catch {}
+  const t = $("#title"); let wi = 0;
+  t.innerHTML = t.innerHTML.split(/(<em>.*?<\/em>|\s+)/).filter((x) => x && x.trim()).map((w) => `<span class="w" style="--wi:${wi++}">${w}</span>`).join(" ");
+  const splash = $("#splash");
+  const finish = () => { document.body.classList.remove("intro", "grow"); splash.remove(); };
+  if (seen || reduceMotion) {
+    document.documentElement.style.setProperty("--speed", ".4");
+    document.body.classList.remove("intro"); splash.remove();
+    requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add("ready")));
+    return;
+  }
+  $("#splash-logo").innerHTML = [..."Skill Quest"].map((c, k) => `<span><b style="--k:${k}">${c === " " ? "&nbsp;" : c}</b></span>`).join("");
+  let done = false;
+  const go = () => {
+    if (done) return; done = true;
+    splash.classList.add("out");
+    document.body.classList.add("grow");              // the small window grows into the full hero
+    setTimeout(() => document.body.classList.add("ready"), 450);
+    setTimeout(finish, 1400);
+  };
+  splash.addEventListener("click", go);
+  setTimeout(go, 1050);
+}
+(function parallax() {
+  const nav = $("#nav");
+  addEventListener("scroll", () => nav.classList.toggle("solid", scrollY > 40), { passive: true });
+  if (reduceMotion) return;
+  const layers = [...document.querySelectorAll(".px")].map((el) => ({ el, d: +el.dataset.depth }));
+  const copy = $("#hero-copy"), frameEl = $("#frame");
+  let mx = 0, my = 0, tx = 0, ty = 0, running = false, visible = true, lastY = -1;
+  // on tall (phone) heroes, only start fading once the reader has scrolled past the hero's content
+  let extra = 0; const measure = () => { extra = Math.max(0, frameEl.offsetHeight - innerHeight); };
+  measure(); addEventListener("resize", measure, { passive: true }); setTimeout(measure, 1500);
+  const frame = () => {
+    tx += (mx - tx) * .05; ty += (my - ty) * .05;
+    const y = Math.min(scrollY, innerHeight * 1.2 + extra);
+    for (const l of layers) l.el.style.transform = `translate3d(${(tx * l.d * -70).toFixed(2)}px,${(ty * l.d * -36 + y * l.d * .9).toFixed(2)}px,0)`;
+    const searching = document.body.classList.contains("searching");
+    if (!searching) copy.style.opacity = Math.max(0, 1 - Math.max(0, y - extra) / (innerHeight * .65)).toFixed(3);
+    if (!document.body.classList.contains("intro")) {
+      const k = searching ? 0 : Math.min(Math.max(0, y - extra) / innerHeight, 1);
+      frameEl.style.transform = k ? `scale(${(1 - k * .07).toFixed(4)})` : "";
+      frameEl.classList.toggle("rounded", k > .01);
+    }
+    const moving = Math.abs(mx - tx) > .0005 || Math.abs(my - ty) > .0005 || y !== lastY;
+    lastY = y;
+    if (moving && visible) requestAnimationFrame(frame); else running = false;
+  };
+  const kick = () => { if (!running && visible) { running = true; requestAnimationFrame(frame); } };
+  addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse") return; mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; kick(); }, { passive: true });
+  addEventListener("scroll", kick, { passive: true });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) kick(); }).observe($("#hero"));
+})();
+const revealObs = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); revealObs.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" }) : null;
+const observeReveals = () => document.querySelectorAll(".rv:not(.in)").forEach((el) => (revealObs ? revealObs.observe(el) : el.classList.add("in")));
+
+/* ═══ data: the backend asks Gemini, searches skills.sh and verifies every SKILL.md on GitHub ═══ */
+const API = "/api/skills";
+let HOME = { featured: [], trending: [], deck: [] }, BYID = new Map(), RAW = null, homeLoaded = false;
+const remember = (list) => (list || []).forEach((s) => s && BYID.set(s.id, s));
+const apiCache = new Map();
+async function api(q = "", signal) {
+  if (apiCache.has(q)) return apiCache.get(q);
+  const res = await fetch(q ? `${API}?q=${encodeURIComponent(q)}` : API, { signal });
+  let j = null; try { j = await res.json(); } catch {}
+  if (!res.ok || !j || j.error) throw new Error(j?.error || `The search server answered ${res.status}.`);
+  apiCache.set(q, j);
+  return j;
+}
+const msgHTML = (icon, title, text, extra = "") => `<div class="empty" style="grid-column:1/-1">${ic(icon)}<h3>${title}</h3><p>${text}</p>${extra}</div>`;
+const FILE_MSG = () => msgHTML("info", "Open Skill Quest through its web address", "This page was opened as a file, so it can't reach its search server. In Terminal run <code>cd ~/skill-quest &amp;&amp; node server.js</code> and open the link it prints, or use your Vercel link.");
+const scanHTML = (q) => `<div class="scan"><div class="orbit"></div><p>Searching the web for “${esc(q)}”</p><div class="scan-steps"><span>Understanding your request</span><span>Searching the skills directory</span><span>Checking each SKILL.md on GitHub</span></div></div>`;
+
+async function load() {
+  if (location.protocol === "file:") { $("#featured").innerHTML = FILE_MSG(); return; }
+  for (const g of ["#featured", "#trending"]) $(g).innerHTML = '<div class="skeleton"></div>'.repeat(4);
+  remember(Object.values(st.savedData));
+  applyHash();
+  try { HOME = await api(); homeLoaded = true; }
+  catch (e) { $("#featured").innerHTML = msgHTML("info", "Couldn't reach the skill server", `${esc(e.message)} You can still search above.`, `<button class="btn btn-line" data-retry style="margin-top:14px">${ic("refresh-cw")}Try again</button>`); $("#trending").innerHTML = ""; return; }
+  remember(HOME.featured); remember(HOME.trending); remember(HOME.deck);
+  renderHome();
+  const p = new URLSearchParams(location.hash.slice(1));
+  if (p.get("s") && BYID.has(p.get("s")) && !$("#drawer").classList.contains("open")) openSkill(p.get("s"));
+}
+
+/* ═══ rendering ═══ */
+const useLabel = () => `${ic(AG[st.agent].icon)}Use with ${esc(AG[st.agent].short || AG[st.agent].name)}`;
+function card(s, i, rank) {
+  const c = catOf(s), saved = st.saved.includes(s.id);
+  return `<article class="card ${rarityOf(s)}" style="${catVars(s.category)};--i:${i}">
+    ${rarHTML(s)}
+    <div class="c-top">
+      <div class="c-icon">${ic(c.icon)}</div>
+      <div class="c-title"><h3 title="${esc(s.name)}">${esc(prettyName(s.name))}</h3><small>${rank ? `<span class="rank ${rank === 1 ? "r1" : ""}">#${rank}</span>` : ""}${esc(s.repo)}</small></div>
+      <button class="save ${saved ? "on" : ""}" data-save="${esc(s.id)}" aria-label="${saved ? "Remove from" : "Keep in"} deck">${ic("heart")}</button>
+    </div>
+    ${s.why ? `<p class="why">${ic("sparkles")}${esc(s.why)}</p>` : ""}
+    <p class="c-desc">${esc(s.description)}</p>
+    <div class="meta"><span class="pill cat">${esc(c.label)}</span><span class="pill d-${s.difficulty}">${s.difficulty}</span>${s.official ? `<span class="pill off">${ic("check")}Official</span>` : ""}</div>
+    <div class="actions">
+      <button class="act" data-open="${esc(s.id)}">${ic("info")}Details</button>
+      <a class="act" href="${safeUrl(s.url)}" target="_blank" rel="noopener">${ic("github")}Source</a>
+      <button class="act use" data-use="${esc(s.id)}">${useLabel()}</button>
+    </div></article>`;
+}
+function renderHome() {
+  $("#region-grid").innerHTML = CATS.map((c, i) => {
+    const done = st.missions.filter((m) => m.startsWith(c.id + ":")).length;
+    return `<button class="region rv" style="--c1:${c.c[0]};--c2:${c.c[1]};transition-delay:${(i % 4) * 60}ms" data-region="${c.id}">
+      <span class="sunlet"></span>${LAND}
+      <span class="r-ic">${ic(c.icon)}</span>${done ? `<span class="done">${ic("flag")}${done}/${c.goals.length}</span>` : ""}
+      <span class="r-txt"><h3>${c.label}</h3><p>${c.blurb}</p></span></button>`;
+  }).join("");
+  if (HOME.featured.length) $("#featured").innerHTML = HOME.featured.map((s, i) => card(s, i)).join("");
+  if (HOME.trending.length) $("#trending").innerHTML = HOME.trending.map((s, i) => card(s, i)).join("");
+  const mq = [...HOME.deck, ...HOME.featured].filter((s, i, a) => a.findIndex((x) => x.id === s.id) === i);
+  if (mq.length) {
+    const items = mq.map((s) => `<button class="mq-item" data-open="${esc(s.id)}" style="--rc:${RAR[rarityOf(s)][1]}"><span class="dot"></span>${esc(prettyName(s.name))}</button>`).join("");
+    $("#marquee").innerHTML = `<div class="mq-track">${items}${items}</div>`;
+  }
+  const cur = $("#f-cat").value;
+  $("#f-cat").innerHTML = `<option value="">All regions</option>` + CATS.map((c) => `<option value="${c.id}">${c.label}</option>`).join("");
+  $("#f-cat").value = cur;
+  // region tiles were re-created: reveal ones already on screen immediately
+  if (document.querySelector("#play .rv.in")) document.querySelectorAll(".region.rv").forEach((el) => el.classList.add("in"));
+  observeReveals();
+}
+
+let lastResults = [], shown = 0, searchCtl = null, lastQ = "";
+async function runSearch({ push = true, scroll = true } = {}) {
+  const q = $("#q").value.trim();
+  document.body.classList.toggle("searching", !!q);
+  if (!q) { lastQ = ""; searchCtl?.abort(); $("#hero-copy").style.opacity = ""; return; }
+  $("#hero-copy").style.opacity = "1";
+  if (push) setHash({ q }, true);
+  if (scroll) setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 10);
+  if (q === lastQ && RAW) return renderResults();
+  lastQ = q; RAW = null;
+  if (location.protocol === "file:") { $("#results").innerHTML = FILE_MSG(); return; }
+  searchCtl?.abort(); searchCtl = new AbortController();
+  $("#results").innerHTML = scanHTML(q); $("#more").innerHTML = ""; $("#res-count").innerHTML = "";
+  try {
+    const r = await api(q, searchCtl.signal);
+    if (q !== lastQ) return;
+    RAW = r; remember(r.skills);
+    $("#f-src").innerHTML = `<option value="">All sources</option>` + [...new Set(r.skills.map((s) => s.repo))].map((x) => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
+    renderResults();
+  } catch (e) {
+    if (e.name === "AbortError") return;
+    lastQ = "";
+    $("#results").innerHTML = msgHTML("info", "The search didn't finish", esc(e.message), `<button class="btn btn-line" data-retry-search style="margin-top:14px">${ic("refresh-cw")}Try again</button>`);
+  }
+}
+function renderResults() {
+  if (!RAW) return;
+  const f = { cat: $("#f-cat").value, rar: $("#f-rar").value, diff: $("#f-diff").value, src: $("#f-src").value, sort: $("#f-sort").value };
+  let list = [...RAW.skills];
+  if (f.cat) list = list.filter((s) => s.category === f.cat || s.secondary === f.cat);
+  if (f.rar) list = list.filter((s) => rarityOf(s) === f.rar);
+  if (f.diff) list = list.filter((s) => s.difficulty === f.diff);
+  if (f.src) list = list.filter((s) => s.repo === f.src);
+  if (f.sort === "stars") list.sort((a, b) => (b.installs || 0) - (a.installs || 0));
+  lastResults = list; shown = 0;
+  const filtered = list.length !== RAW.skills.length;
+  $("#res-count").innerHTML = `<b>${list.length}</b> verified skill${list.length === 1 ? "" : "s"}${filtered ? ` (of ${RAW.skills.length})` : ""}${RAW.intent ? ` · you want to <b>${esc(RAW.intent.toLowerCase())}</b>` : ""}`;
+  $("#results").innerHTML = ""; $("#more").innerHTML = "";
+  if (!list.length) {
+    $("#results").innerHTML = filtered ? msgHTML("sliders-horizontal", "Your filters hide every result", "Clear a filter to see the other matches.")
+      : msgHTML("compass", "No verified skills for that yet", "Try describing the task differently, for example “edit videos”, “analyse spreadsheets” or “build a website”.", `<div class="chips">${EXAMPLES.slice(0, 4).map((e) => `<button class="chip" data-example="${esc(e)}">${esc(e)}</button>`).join("")}</div>`);
+    return;
+  }
+  showMore();
+}
+function showMore() {
+  const next = lastResults.slice(shown, shown + 24), ranked = $("#f-sort").value === "rel";
+  $("#results").insertAdjacentHTML("beforeend", next.map((s, i) => card(s, i, ranked ? shown + i + 1 : 0)).join(""));
+  shown += next.length;
+  $("#more").innerHTML = shown < lastResults.length ? `<button class="btn btn-line" data-more>Show more (${lastResults.length - shown} left)</button>` : "";
+}
+
+/* ═══ install instructions: per skill, per AI tool ═══ */
+const slugOf = (s) => (/^[a-z0-9][a-z0-9-]{0,63}$/.test(s.name) ? s.name : s.folder);
+const codeBlock = (cmd, id) => `<div class="code"><pre>${esc(cmd)}</pre><button class="copy" data-copy="${esc(cmd)}" data-skill="${esc(id)}" aria-label="Copy command">${ic("copy")}</button></div>`;
+const cliCmd = (s, a) => `npx skills add ${s.repo} --skill ${slugOf(s)} -a ${a.cli}${st.scope === "personal" ? " -g" : ""} -y`;
+const manualCmd = (s, base) => s.path
+  ? `d=$(mktemp -d) && git clone --depth 1 ${s.repoUrl}.git "$d" \\\n  && mkdir -p ${base} && cp -R "$d/${s.path}" ${base}/${slugOf(s)}`
+  : `git clone --depth 1 ${s.repoUrl}.git ${base}/${slugOf(s)}`;
+const scopeHTML = () => `<div class="scope">Install for: <button data-scope="personal" class="${st.scope === "personal" ? "on" : ""}">Me (all projects)</button><button data-scope="project" class="${st.scope === "project" ? "on" : ""}">This project only</button></div>`;
+function installHTML(s) {
+  const a = AG[st.agent], slug = slugOf(s);
+  const row = `<div class="agent-row" role="tablist" aria-label="Your AI tool">${AGENTS.map((x) => `<button class="${x.id === a.id ? "on" : ""}" data-agent="${x.id}">${ic(x.icon)}${x.name}</button>`).join("")}</div>`;
+  let body = "";
+  if (a.id === "claude-code") {
+    const base = st.scope === "personal" ? a.global : a.project;
+    body = scopeHTML() + (s.install
+      ? `<ol class="steps">
+          <li><div><b>Add the marketplace</b> (inside Claude Code)${codeBlock(`/plugin marketplace add ${s.repo}`, s.id)}</div></li>
+          <li><div><b>Install the plugin with this skill</b>${codeBlock(`/plugin install ${s.install.plugin}@${s.install.marketplace}`, s.id)}<p class="hint">Installs “${esc(s.install.plugin)}”, which bundles ${esc(slug)} with related skills.</p></div></li>
+          <li><div><b>Just ask.</b> Claude loads it when your request matches, or call it with <code>/${esc(slug)}</code>.</div></li></ol>
+         <div class="note">${ic("info")}<span>Only want this one skill? Copy it instead:</span></div>${codeBlock(manualCmd(s, base), s.id)}`
+      : `<ol class="steps">
+          <li><div><b>Copy the skill into your skills folder</b> (macOS / Linux)${codeBlock(manualCmd(s, base), s.id)}<p class="hint">Or one cross-platform command:</p>${codeBlock(cliCmd(s, a), s.id)}</div></li>
+          <li><div><b>Reload.</b> Claude Code picks up new skills automatically; if not, run <code>/reload-skills</code>.</div></li>
+          <li><div><b>Just ask.</b> Claude uses the skill when your request matches it, or call it with <code>/${esc(slug)}</code>.</div></li></ol>`);
+  } else if (a.id === "claude-ai") {
+    const zip = `d=$(mktemp -d) && git clone --depth 1 ${s.repoUrl}.git "$d/repo" \\\n  && cp -R "$d/repo${s.path ? "/" + s.path : ""}" "$d/${slug}" && rm -rf "$d/${slug}/.git" \\\n  && (cd "$d" && zip -qr ~/Desktop/${slug}.zip ${slug}) && echo "Saved ~/Desktop/${slug}.zip"`;
+    body = `<ol class="steps">
+      <li><div><b>Turn on code execution</b> in Claude: <b>Settings → Capabilities</b>. Skills need it.</div></li>
+      <li><div><b>Make a ZIP of the skill folder</b> (its name must match the skill)${codeBlock(zip, s.id)}</div></li>
+      <li><div><b>Upload it</b> under <b>Customize → Skills</b> (or <b>Plugins → Add → Upload</b>) and choose <code>${esc(slug)}.zip</code>.</div></li>
+      <li><div><b>Toggle it on</b> and just ask.</div></li></ol>
+      ${s.prereqs.length ? `<div class="note">${ic("shield-alert")}<span>It mentions ${esc(s.prereqs.join(", "))}, which may not exist in Claude's web sandbox. Claude Code is the safer choice.</span></div>` : ""}`;
+  } else {
+    const base = st.scope === "personal" ? a.global : a.project;
+    body = scopeHTML() + `<ol class="steps">
+      <li><div><b>Install for ${esc(a.name)} in one command</b> (needs Node.js; works on Mac, Linux and Windows)${codeBlock(cliCmd(s, a), s.id)}</div></li>
+      <li><div><b>Or copy it by hand</b> into <code>${esc(base)}/${esc(slug)}</code>${codeBlock(manualCmd(s, base), s.id)}</div></li>
+      <li><div><b>Restart ${esc(a.name)}</b> or start a new session. It loads the skill when your request matches.</div></li></ol>`;
+  }
+  body += `<div class="note">${ic("info")}<span>Official guide: <a href="${a.docs}" target="_blank" rel="noopener">${esc(a.name)} skills</a>${a.id === "claude-code" && s.install ? ` · <a href="https://code.claude.com/docs/en/discover-plugins" target="_blank" rel="noopener">Installing plugins</a>` : ""}</span></div>`;
+  return `<div class="install" id="install"><p class="install-for">Steps for <b>${esc(a.name)}</b>. Using a different AI? Pick it:</p>${row}${body}</div>`;
+}
+
+/* ═══ skill drawer ═══ */
+let current = null;
+function openSkill(id, { focusInstall = false } = {}) {
+  const s = BYID.get(id); if (!s) return;
+  current = s; exp = null; duel = null;
+  const c = catOf(s), saved = st.saved.includes(s.id);
+  if (!st.seen.includes(s.id)) { st.seen.push(s.id); save(); addXP(10, st.seen.length === 1 ? "First discovery!" : "New skill discovered"); }
+  const d = $("#drawer");
+  d.style.cssText = catVars(s.category);
+  d.innerHTML = `<div class="d-hero">${LAND}
+      <button class="d-close" data-close aria-label="Close">${ic("x")}</button>
+      ${rarHTML(s)}
+      <div class="c-icon">${ic(c.icon)}</div>
+      <h2>${esc(prettyName(s.name))}</h2>
+      <p class="by">by <b>${esc(s.author)}</b> · ${esc(s.repo)}</p>
+      <div class="meta"><span class="pill cat">${esc(c.label)}</span><span class="pill d-${s.difficulty}">${s.difficulty}</span>${s.official ? `<span class="pill off">${ic("check")}Official</span>` : ""}</div>
+    </div>
+    <div class="d-body">
+      ${s.why ? `<div class="blk"><h4>${ic("target")}Why it matches your search</h4><p>${esc(s.why)}</p></div>` : ""}
+      <div class="blk"><h4>${ic("sparkles")}What does this skill do?</h4><p>${esc(s.description)}</p></div>
+      <div class="blk"><h4>${ic("compass")}When should I use it?</h4><p>${esc(s.when || "Whenever your request matches the description above. Once it's installed, your AI decides when to load it.")}</p></div>
+      ${s.detail ? `<div class="blk"><h4>${ic("bot")}What can your AI do with it?</h4><p>${esc(s.detail)}</p>${s.tags.length ? `<div class="taglist">${s.tags.map((t) => `<span class="pill">${esc(t)}</span>`).join("")}</div>` : ""}</div>` : ""}
+      <div class="blk" style="border:0"><h4>${ic("terminal")}How do I install it?</h4><div id="install-wrap">${installHTML(s)}</div></div>
+      <div class="blk"><h4>${ic("shield-alert")}Prerequisites & permissions</h4>
+        <p>${s.prereqs.length ? `Needs: <b>${esc(s.prereqs.join(", "))}</b>.` : "No special tools mentioned. It's instructions only."}</p>
+        ${s.tools ? `<p class="hint">Asks for tool access: <code>${esc(s.tools)}</code></p>` : ""}
+        ${s.hasScripts ? `<div class="note">${ic("shield-alert")}<span>This skill ships scripts your AI may run on your machine. Skim them on GitHub first.</span></div>` : ""}
+        ${!s.official ? `<p class="hint">Community skill: real and validated, but not reviewed by its platform's maker.</p>` : ""}</div>
+      <div class="blk"><h4>${ic("scale")}Original source & license</h4>
+        <p>${s.license ? `License: <b>${esc(s.license)}</b>` : "Not stated in the SKILL.md. Check the repo's LICENSE file before reusing it."}</p>
+        <div class="d-links">
+          <a class="btn btn-line" href="${safeUrl(s.url)}" target="_blank" rel="noopener">${ic("github")}Skill folder</a>
+          <a class="btn btn-line" href="${safeUrl(s.skillUrl)}" target="_blank" rel="noopener">${ic("external-link")}Read SKILL.md</a>
+          <button class="btn ${saved ? "btn-warm" : "btn-line"}" data-save="${esc(s.id)}">${ic("heart")}${saved ? "In your deck" : "Keep in deck"}</button>
+          <button class="btn btn-line" data-share>${ic("share-2")}Share link</button>
+          ${s.skillsUrl ? `<a class="btn btn-line" href="${safeUrl(s.skillsUrl)}" target="_blank" rel="noopener" style="grid-column:1/-1">${ic("external-link")}View on skills.sh</a>` : ""}
+        </div></div>
+    </div>`;
+  openLayer("drawer");
+  d.scrollTop = 0;
+  if (focusInstall) setTimeout(() => $("#install-wrap")?.scrollIntoView({ behavior: "smooth", block: "start" }), 450);
+  setHash({ s: s.id });
+}
+const rerenderInstall = () => { if (current && $("#install-wrap")) $("#install-wrap").innerHTML = installHTML(current); };
+
+/* ═══ AI tool picker ═══ */
+function setAgent(id, quiet) {
+  if (!AG[id]) return;
+  const changed = st.agent !== id;
+  st.agent = id; save();
+  $("#agent-name").textContent = AG[id].name; $("#agent-ic").innerHTML = ic(AG[id].icon);
+  document.querySelectorAll(".act.use").forEach((b) => (b.innerHTML = useLabel()));
+  document.querySelectorAll(".agents-grid .ag-opt, #agent-pop .ag-opt, .wk").forEach((b) => { b.classList.toggle("on", b.dataset.agent === id); if (b.classList.contains("wk")) b.setAttribute("aria-pressed", b.dataset.agent === id); });
+  rerenderInstall();
+  if (!quiet && changed) toast(`Install steps now shown for ${AG[id].name}`, 0, AG[id].icon);
+}
+const renderAgentPop = () => { $("#agent-pop").innerHTML = `<p>Which AI do you use? Every install guide adapts to it.</p>` + AGENTS.map((a) => `<button class="ag-opt ${a.id === st.agent ? "on" : ""}" data-agent="${a.id}"><span class="ag-ic">${ic(a.icon)}</span><span>${a.name}<small>${a.sub}</small></span><span class="tick">${ic("check")}</span></button>`).join(""); };
+const renderWorks = () => { $("#works-row").innerHTML = AGENTS.map((a) => `<button type="button" class="wk ${a.id === st.agent ? "on" : ""}" data-agent="${a.id}" aria-pressed="${a.id === st.agent}"><span class="wi">${ic(a.icon)}</span>${a.name}</button>`).join(""); };
+
+/* ═══ GAME 1 · The Expedition: region → quest → your AI → open a pack ═══ */
+let exp = null;
+function expHead(step, title, sub) {
+  const steps = ["Quest", "Your AI", "Reveal"];
+  return `${step > 0 ? `<button class="back" data-exp-back aria-label="Back">${ic("arrow-left")}</button>` : ""}<button class="d-close" data-close aria-label="Close">${ic("x")}</button>
+    <div class="mm-head">${LAND}<div class="stepper">${steps.map((x, i) => `<span class="${i === step ? "on" : i < step ? "done" : ""}">${i < step ? ic("check") : ""}${x}</span>`).join("")}</div>
+    <span class="kicker">${esc(exp.c.label)}</span><h2>${title}</h2><p>${sub}</p></div>`;
+}
+function openExpedition(catId) {
+  exp = { c: CAT[catId] };
+  const mc = $("#modal-card"); mc.style.cssText = catVars(catId);
+  mc.innerHTML = expHead(0, "What are you trying to do?", "Choose a quest. We'll search the web while you pick your AI.") +
+    `<div class="mm-body"><div class="goals">${exp.c.goals.map((g, i) => { const done = st.missions.includes(`${catId}:${i}`);
+      return `<button class="goal" style="--i:${i}" data-goal="${i}"><span class="n">${i + 1}</span><span><b>${esc(g)}</b><small>${done ? "Completed · replay any time" : "+50 XP"}</small></span>${done ? `<span class="tick">${ic("check")}</span>` : ""}</button>`; }).join("")}</div></div>`;
+  openLayer("modal"); mc.scrollTop = 0;
+}
+function expPickGoal(i) {
+  exp.i = i; exp.label = exp.c.goals[i]; exp.q = `${exp.label} (${exp.c.label})`;
+  // the search starts now, in the background, while the player picks their AI
+  exp.p = location.protocol === "file:" ? Promise.resolve({ error: new Error("file") }) : api(exp.q).catch((e) => ({ error: e }));
+  const mc = $("#modal-card");
+  mc.innerHTML = expHead(1, "Which AI will carry these skills?", "Your install steps will be written for it.") +
+    `<div class="mm-body"><div class="agents-grid">${AGENTS.map((a, k) => `<button class="ag-opt ${a.id === st.agent ? "on" : ""}" style="--i:${k}" data-agent="${a.id}"><span class="ag-ic">${ic(a.icon)}</span><span>${a.name}<small>${a.sub}</small></span></button>`).join("")}</div>
+    <div class="mm-foot"><button class="btn btn-warm" data-exp-reveal>${ic("sparkles")}Open my pack</button></div></div>`;
+  mc.scrollTop = 0;
+}
+async function expReveal() {
+  const c = exp.c, mc = $("#modal-card"), key = `${c.id}:${exp.i}`, mine = exp;
+  const backs = Array.from({ length: 5 }, (_, k) => `<div class="pcard waiting" style="--i:${k}"><div class="pin"><div class="pface pback"><svg viewBox="0 0 32 32"><circle cx="22" cy="9" r="3.4" fill="#fffaf0"/><path d="M2 27 L11 13 L16 20 L21 12 L30 27Z" fill="#fcf9f1"/></svg></div><div class="pface pfront"></div></div></div>`).join("");
+  mc.innerHTML = expHead(2, esc(exp.label), "Charting your route…") + `<div class="mm-body"><div id="reward-slot"></div><div class="pack" id="pack">${backs}</div><div class="mm-foot" id="exp-foot"></div></div>`;
+  mc.scrollTop = 0;
+  const started = Date.now(), r = await exp.p;
+  await sleep(Math.max(0, 900 - (Date.now() - started)));
+  if (exp !== mine || !$("#modal").classList.contains("open")) return;
+  if (r.error || !r.skills?.length) {
+    $(".mm-head p", mc).textContent = r.error ? "The search didn't finish" : "Nothing verified for this quest yet";
+    $("#pack").outerHTML = msgHTML(r.error ? "info" : "compass", r.error ? "Couldn't reach the search" : "An empty valley", r.error ? (r.error.message === "file" ? "Open Skill Quest through its web address, not as a file." : esc(r.error.message)) : "Try another quest or search in your own words.");
+    $("#exp-foot").innerHTML = `<button class="btn btn-line" data-exp-back>${ic("arrow-left")}Another quest</button>`;
+    if (r.error) apiCache.delete(exp.q);
+    return;
+  }
+  remember(r.skills);
+  const top = r.skills.slice(0, 5); exp.top = top;
+  $(".mm-head p", mc).textContent = "Tap a card to read it and install it.";
+  [...document.querySelectorAll("#pack .pcard")].forEach((el, k) => {
+    const s = top[k];
+    if (!s) { el.remove(); return; }
+    el.className = `pcard ${rarityOf(s)}`; el.style.cssText = `--i:${k};${catVars(s.category)}`; el.dataset.open = s.id;
+    el.querySelector(".pfront").innerHTML = `${rarHTML(s, false)}<div class="c-icon">${ic(catOf(s).icon)}</div><b>${esc(prettyName(s.name))}</b><small>${esc(s.why || s.description)}</small><span class="inst">${s.installs ? fmtNum(s.installs) + " installs" : esc(s.repo)}</span>`;
+    setTimeout(() => el.classList.add("flipped"), 300 + k * 260);
+  });
+  const first = !st.missions.includes(key);
+  setTimeout(() => {
+    if (exp !== mine) return;
+    if (first) { $("#reward-slot").innerHTML = `<div class="reward">${ic("flag")}QUEST COMPLETE · +50 XP</div>`; st.missions.push(key); save(); confetti(); addXP(50); renderHome(); }
+    else if (top.some((s) => rarityOf(s) === "legendary")) confetti(60);
+    $("#exp-foot").innerHTML = `<button class="btn btn-line" data-exp-back>${ic("arrow-left")}Another quest</button><button class="btn btn-warm" data-keep-pack>${ic("layers")}Keep all ${top.length} in my deck</button>${r.skills.length > 5 ? `<button class="btn btn-line" data-seeall="${esc(exp.q)}">See all ${r.skills.length} ${ic("arrow-right")}</button>` : ""}`;
+  }, 300 + top.length * 260 + 500);
+}
+function keepPack() {
+  let xp = 0, n = 0;
+  for (const s of exp?.top || []) {
+    if (st.saved.includes(s.id)) continue;
+    st.saved.push(s.id); st.savedData[s.id] = s; n++;
+    const r = rarityOf(s); xp += r === "legendary" ? 30 : r === "epic" ? 20 : r === "rare" ? 10 : 5;
+    if (r === "legendary") st.legend++;
+  }
+  save();
+  if (n) addXP(xp, `${n} card${n > 1 ? "s" : ""} added to your deck`); else toast("Those cards are already in your deck");
+  renderXP(); document.querySelectorAll(".save").forEach((b) => b.classList.toggle("on", st.saved.includes(b.dataset.save)));
+  const b = $("[data-keep-pack]"); if (b) { b.disabled = true; b.innerHTML = `${ic("check")}In your deck`; }
+}
+
+/* ═══ GAME 2 · Install Duel: which skill has more installs? ═══ */
+let duel = null;
+function openDuel() {
+  const pool = (HOME.deck || []).filter((s) => s.installs > 0);
+  if (pool.length < 4) { toast(homeLoaded ? "Couldn't load the duel deck, try again soon" : "The duel deck is still loading, try again in a moment", 0, "info"); return; }
+  duel = { pool, streak: 0, xp: 0, used: new Set(), locked: false };
+  duel.a = draw(); duel.b = draw(duel.a);
+  renderDuel(); openLayer("modal"); $("#modal-card").scrollTop = 0;
+}
+function draw(other) {
+  const ok = (s) => s !== other && (!other || s.installs !== other.installs);
+  const fresh = duel.pool.filter((s) => ok(s) && !duel.used.has(s.id)), list = fresh.length ? fresh : duel.pool.filter(ok);
+  const s = list[Math.floor(Math.random() * list.length)]; duel.used.add(s.id); return s;
+}
+const duelCard = (s, side) => `<button class="dcard" data-pick="${side}" style="${catVars(s.category)}"><span class="pill cat" style="width:fit-content">${esc(catOf(s).label)}</span><b>${esc(prettyName(s.name))}</b><small>${esc(s.description)}</small><span class="num" id="num-${side}">? <em>installs</em></span><span class="verdict"></span></button>`;
+function renderDuel() {
+  const mc = $("#modal-card"); mc.style.cssText = "--c1:#f8ebc8;--c2:#a4532b";
+  mc.innerHTML = `<button class="d-close" data-close aria-label="Close">${ic("x")}</button>
+    <div class="mm-head">${LAND}<span class="kicker">Install Duel</span><h2>Which one do more people install?</h2><p>Real counts from the open skills directory. Tip: ← and → keys work too.</p>
+      <div class="duel-top"><span>Streak <b id="streak">${duel.streak}</b></span><span>Best <b>${st.bestStreak}</b></span><span>XP <b>+${duel.xp}</b></span></div></div>
+    <div class="mm-body"><div class="duel">${duelCard(duel.a, "a")}<span class="vs">vs</span>${duelCard(duel.b, "b")}</div><div class="duel-msg" id="duel-msg"></div><div class="mm-foot" id="duel-foot"></div></div>`;
+}
+function countUp(el, to, ms = 800) {
+  const t0 = performance.now();
+  const step = (t) => { const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3); el.innerHTML = `${fmtNum(Math.round(to * e))} <em>installs</em>`; if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function duelPick(side) {
+  if (!duel || duel.locked) return; duel.locked = true;
+  const mine = duel, pick = duel[side], other = duel[side === "a" ? "b" : "a"], right = pick.installs > other.installs;
+  document.querySelectorAll(".dcard").forEach((b) => (b.disabled = true));
+  countUp($("#num-a"), duel.a.installs); countUp($("#num-b"), duel.b.installs);
+  setTimeout(() => {
+    if (duel !== mine) return;
+    const win = duel.a.installs > duel.b.installs ? "a" : "b";
+    const wEl = $(`[data-pick="${win}"]`), lEl = $(`[data-pick="${win === "a" ? "b" : "a"}"]`);
+    wEl.classList.add("win"); lEl.classList.add("lose");
+    $(".verdict", wEl).innerHTML = `${ic("crown")}More installs`; $(".verdict", lEl).textContent = "Fewer installs";
+    if (right) {
+      duel.streak++; duel.xp += 5; addXP(5);
+      if (duel.streak > st.bestStreak) { st.bestStreak = duel.streak; save(); checkBadges(); }
+      $("#streak").textContent = duel.streak;
+      $("#duel-msg").textContent = ["Right!", "Sharp eye.", "Nice read.", "On a roll.", "Unstoppable."][Math.min(duel.streak - 1, 4)];
+      setTimeout(() => { if (duel !== mine) return; duel.a = duel.b; duel.b = draw(duel.a); duel.locked = false; renderDuel(); }, 1500);
+    } else {
+      $("#duel-msg").innerHTML = `Not quite. Final streak: <b>${duel.streak}</b>`;
+      $("#duel-foot").innerHTML = `<button class="btn btn-line" data-open="${esc(duel.a.id)}">${ic("info")}${esc(prettyName(duel.a.name))}</button><button class="btn btn-line" data-open="${esc(duel.b.id)}">${ic("info")}${esc(prettyName(duel.b.name))}</button><button class="btn btn-warm" data-duel>${ic("repeat")}Play again</button>`;
+    }
+  }, 850);
+}
+
+/* ═══ deck (collection) ═══ */
+function openCollection() {
+  const l = level(), d = $("#drawer");
+  d.style.cssText = "--c1:#e4e9d2;--c2:#525a24";
+  const saved = st.saved.map((id) => BYID.get(id) || st.savedData[id]).filter(Boolean);
+  const a = AG[st.agent], cmds = a.cli ? saved.map((s) => cliCmd(s, a)).join("\n") : "";
+  d.innerHTML = `<div class="d-hero">${LAND}<button class="d-close" data-close aria-label="Close">${ic("x")}</button>
+      <span class="kicker">Your journey</span><h2>Level ${l.n} · ${l.name}</h2>
+      <div class="xpbar"><i style="width:${l.pct}%"></i></div>
+      <p class="by">${st.xp} XP${l.next ? ` · ${l.next - st.xp} XP to the next level` : " · max level"} · ${st.seen.length} skills discovered · best duel streak ${st.bestStreak}</p></div>
+    <div class="d-body">
+      <div class="blk"><h4>${ic("award")}Badges</h4><div class="badges">${BADGES.map(([id, name, desc, icon]) => `<div class="badge ${st.badges.includes(id) ? "on" : ""}"><div class="bi">${ic(st.badges.includes(id) ? icon : "lock")}</div><b>${name}</b><small>${desc}</small></div>`).join("")}</div></div>
+      <div class="blk"><h4>${ic("layers")}Your deck (${saved.length})</h4>
+        ${saved.length ? `<div class="deck">${saved.map((s) => `<button class="dk" data-open="${esc(s.id)}">${rarHTML(s, false)}<b>${esc(prettyName(s.name))}</b><small>${esc(s.repo)}</small></button>`).join("")}</div>`
+          + (cmds ? `<p class="hint" style="margin:16px 0 0">Install the whole deck for <b>${esc(a.name)}</b>:</p>${codeBlock(cmds, "")}` : `<p class="hint" style="margin-top:14px">Claude.ai installs one skill at a time: open a card for its upload steps.</p>`)
+          : `<p class="hint">Tap ♥ on any skill, or keep a whole pack after an expedition. Your deck stays in this browser, no account needed.</p>`}</div>
+      <div class="blk"><button class="btn btn-line" data-reset style="width:100%">${ic("refresh-cw")}Reset progress</button></div>
+    </div>`;
+  openLayer("drawer");
+}
+
+/* ═══ layers + routing ═══ */
+function openLayer(which) {
+  $("#agent-pop").classList.remove("open");
+  $("#scrim").classList.add("open");
+  $("#drawer").classList.toggle("open", which === "drawer");
+  $("#modal").classList.toggle("open", which === "modal");
+  document.body.style.overflow = "hidden";
+}
+function closeLayers() {
+  $("#scrim").classList.remove("open"); $("#drawer").classList.remove("open"); $("#modal").classList.remove("open");
+  document.body.style.overflow = ""; current = null; exp = null; duel = null;
+  if (location.hash.startsWith("#s=")) setHash($("#q").value.trim() ? { q: $("#q").value.trim() } : {});
+}
+function setHash(o, replace = false) {
+  const h = Object.keys(o).length ? "#" + new URLSearchParams(o) : "";
+  if (h !== location.hash) history[replace ? "replaceState" : "pushState"](null, "", h || location.pathname);
+}
+function applyHash() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  if (p.get("q")) { $("#q").value = p.get("q"); runSearch({ push: false, scroll: false }); }
+  if (p.get("s") && BYID.has(p.get("s"))) openSkill(p.get("s"));
+}
+function goHome() { $("#q").value = ""; ["#f-cat", "#f-rar", "#f-diff", "#f-src"].forEach((s) => ($(s).value = "")); $("#f-sort").value = "rel"; runSearch({ push: false, scroll: false }); setHash({}); }
+
+/* ═══ actions ═══ */
+function copy(text, btn, skillId) {
+  let ok = false;
+  const t = Object.assign(document.createElement("textarea"), { value: text, readOnly: true });
+  t.style.cssText = "position:fixed;top:0;left:0;opacity:0;pointer-events:none";
+  document.body.append(t); t.select(); t.setSelectionRange(0, text.length);
+  try { ok = document.execCommand("copy"); } catch {}
+  t.remove();
+  if (!ok && navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(() => {}, () => toast("Couldn't copy automatically. Select the text and press Ctrl/Cmd+C", 0, "info"));
+  btn.classList.add("ok"); btn.innerHTML = ic("check"); setTimeout(() => { btn.classList.remove("ok"); btn.innerHTML = ic("copy"); }, 1600);
+  if (btn.classList.contains("copy") && !st.copiedAgents.includes(st.agent)) st.copiedAgents.push(st.agent);
+  if (skillId && !st.copied.includes(skillId)) { st.copied.push(skillId); save(); addXP(20, "Copied! Paste it in your terminal"); }
+  else { save(); checkBadges(); toast("Copied to clipboard"); }
+}
+function toggleSave(id, btn) {
+  const i = st.saved.indexOf(id);
+  if (i >= 0) { st.saved.splice(i, 1); delete st.savedData[id]; save(); toast("Removed from your deck"); renderXP(); }
+  else { st.saved.push(id); const sk = BYID.get(id); if (sk) { st.savedData[id] = sk; if (rarityOf(sk) === "legendary") st.legend++; } save(); addXP(5, "Kept in your deck"); }
+  document.querySelectorAll(`.save[data-save="${CSS.escape(id)}"]`).forEach((b) => { b.classList.toggle("on", i < 0); if (i < 0) { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); } });
+  if (btn && btn.classList.contains("btn")) { btn.className = `btn ${i < 0 ? "btn-warm" : "btn-line"}`; btn.innerHTML = ic("heart") + (i < 0 ? "In your deck" : "Keep in deck"); }
+}
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("button,a,.pcard");
+  if (!e.target.closest("#agent-pop, [data-agentmenu]")) $("#agent-pop").classList.remove("open");
+  if (!t) return;
+  const ds = t.dataset;
+  if (ds.open) { if (t.classList.contains("pcard") && !t.classList.contains("flipped")) return; $("#modal").classList.remove("open"); openSkill(ds.open); }
+  else if (ds.use) openSkill(ds.use, { focusInstall: true });
+  else if (ds.save !== undefined) { e.stopPropagation(); toggleSave(ds.save, t); }
+  else if (ds.region) openExpedition(ds.region);
+  else if ("randomExp" in ds) openExpedition(CATS[Math.floor(Math.random() * CATS.length)].id);
+  else if (ds.goal !== undefined) expPickGoal(+ds.goal);
+  else if ("expBack" in ds) { if (exp) openExpedition(exp.c.id); }
+  else if ("expReveal" in ds) expReveal();
+  else if ("keepPack" in ds) keepPack();
+  else if ("duel" in ds) { closeLayers(); openDuel(); }
+  else if (ds.pick) duelPick(ds.pick);
+  else if (ds.agent) { setAgent(ds.agent, !!t.closest(".agents-grid, .agent-row")); if (t.closest("#agent-pop")) $("#agent-pop").classList.remove("open"); }
+  else if ("agentmenu" in ds) { renderAgentPop(); $("#agent-pop").classList.toggle("open"); }
+  else if (ds.seeall) { closeLayers(); $("#q").value = ds.seeall; runSearch(); }
+  else if ("retry" in ds) { apiCache.delete(""); load(); }
+  else if ("retrySearch" in ds) { apiCache.delete($("#q").value.trim()); lastQ = ""; runSearch(); }
+  else if ("guide" in ds) { closeLayers(); openGuide(); }
+  else if ("gskip" in ds) closeGuide();
+  else if ("gnext" in ds) guideStep(1);
+  else if ("gback" in ds) guideStep(-1);
+  else if ("close" in ds) closeLayers();
+  else if (ds.copy !== undefined) copy(ds.copy, t, ds.skill);
+  else if (ds.scope) { st.scope = ds.scope; save(); rerenderInstall(); }
+  else if (ds.example) { $("#q").value = ds.example; runSearch(); }
+  else if ("more" in ds) showMore();
+  else if ("collection" in ds) openCollection();
+  else if ("home" in ds) { e.preventDefault(); closeLayers(); goHome(); const tgt = t.getAttribute("href"); setTimeout(() => (tgt && tgt.length > 1 ? $(tgt).scrollIntoView({ behavior: "smooth" }) : window.scrollTo({ top: 0, behavior: "smooth" })), 30); }
+  else if ("share" in ds) { const u = location.href; navigator.share ? navigator.share({ title: `${current?.name} · Skill Quest`, url: u }).catch(() => {}) : copy(u, t); }
+  else if ("reset" in ds) { Object.assign(st, { xp: 0, saved: [], savedData: {}, seen: [], missions: [], copied: [], copiedAgents: [], badges: [], bestStreak: 0, legend: 0 }); save(); renderXP(); renderHome(); openCollection(); toast("Progress reset"); }
+});
+$("#scrim").addEventListener("click", closeLayers);
+$("#modal").addEventListener("click", (e) => { if (e.target.id === "modal") closeLayers(); });
+$("#q").addEventListener("input", () => { if (!$("#q").value.trim()) { runSearch({ push: false, scroll: false }); setHash({}); } });
+$("#search-form").addEventListener("submit", (e) => { e.preventDefault(); $("#q").blur(); runSearch(); });
+["#f-cat", "#f-rar", "#f-diff", "#f-src", "#f-sort"].forEach((s) => $(s).addEventListener("change", renderResults));
+document.addEventListener("keydown", (e) => {
+  if (!$("#guide").hidden) { if (e.key === "Escape") closeGuide(); else if (e.key === "ArrowRight") guideStep(1); else if (e.key === "ArrowLeft") guideStep(-1); else if (e.key === "Tab") { const f = [...$("#guide").querySelectorAll("button")].filter((b) => b.style.visibility !== "hidden"), i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); } } return; }
+  if (e.key === "Escape") { $("#agent-pop").classList.remove("open"); closeLayers(); }
+  else if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); $("#q").focus(); }
+  else if (exp && $(".goals") && /^[1-9]$/.test(e.key) && exp.c.goals[e.key - 1]) expPickGoal(e.key - 1);
+  else if (duel && !duel.locked && (e.key === "ArrowLeft" || e.key === "ArrowRight")) duelPick(e.key === "ArrowLeft" ? "a" : "b");
+});
+addEventListener("popstate", () => { closeLayers(); const p = new URLSearchParams(location.hash.slice(1)); if (!p.get("q") && !p.get("s")) { $("#q").value = ""; runSearch({ push: false, scroll: false }); } else applyHash(); });
+
+/* ═══ quick guide: what it does + how to use it, skippable, auto-shown once ═══ */
+const GUIDE = [
+  { icon: "search", bg: "#e4e9d2", c: "#525a24", t: "Say what you want", p: "Type a task in plain words. We search the web for real AI skills and check every one exists on GitHub.", ex: () => `<span>edit YouTube videos</span><span>analyse Excel files</span><span>build a website</span>` },
+  { icon: "bot", bg: "#fbeed3", c: "#a4532b", t: "Pick your AI", p: "Skills work with more than Claude. Choose your tool under “Install for” and every install step changes to match.", ex: () => ["claude-code", "codex", "antigravity", "cursor", "gemini-cli"].map((id) => AGENTS.find((x) => x.id === id)).filter(Boolean).map((a) => `<span>${esc(a.name)}</span>`).join("") + "<span>+ 4 more</span>" },
+  { icon: "copy", bg: "#f8ebc8", c: "#86590f", t: "Install in one copy", p: "Open a skill, press the copy button, then paste the command into your terminal. Claude.ai users get simple upload steps instead.", ex: () => `<code>npx skills add anthropics/skills --skill pdf</code>` },
+  { icon: "map", bg: "#f6d6c0", c: "#7d3d1f", t: "Play to discover", p: "Not sure what to search? Go on an Expedition to open a pack of 5 skills, or guess the most-installed one in the Duel. Keep favourites in your Deck.", ex: () => `<span>Expedition</span><span>Duel</span><span>Deck</span>` },
+];
+let gi = 0, guideFrom = null;
+function guideRender(dir = 1) {
+  const g = GUIDE[gi], step = $("#g-step"), last = gi === GUIDE.length - 1;
+  const paint = () => {
+    step.innerHTML = `<div class="g-art" style="--gb:${g.bg};--gc:${g.c}">${ic(g.icon)}</div><h3 id="g-title">${g.t}</h3><p>${g.p}</p><div class="g-ex">${g.ex()}</div>`;
+    $("#g-n").textContent = `How to use · ${gi + 1} of ${GUIDE.length}`;
+    $("#g-dots").innerHTML = GUIDE.map((_, k) => `<i class="${k === gi ? "on" : ""}"></i>`).join("");
+    $("#g-back").style.visibility = gi ? "visible" : "hidden";
+    $("#g-next").innerHTML = last ? `${ic("search")}Start exploring` : `Next${ic("arrow-right")}`;
+  };
+  if (!step.innerHTML || reduceMotion) return paint();
+  step.style.setProperty("--dx", `${dir * -14}px`); step.classList.add("swap");
+  setTimeout(() => { paint(); step.style.setProperty("--dx", `${dir * 14}px`); requestAnimationFrame(() => step.classList.remove("swap")); }, 220);
+}
+function openGuide() {
+  const el = $("#guide"); if (!el.hidden) return;
+  guideFrom = document.activeElement; gi = 0; $("#g-step").innerHTML = ""; guideRender();
+  $("#agent-pop").classList.remove("open"); el.hidden = false;
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("open")));
+  setTimeout(() => $("#g-next").focus({ preventScroll: true }), 60);
+}
+function closeGuide(start) {
+  const el = $("#guide"); if (el.hidden) return;
+  try { localStorage.setItem("sq-guide", "1"); } catch {}
+  el.classList.remove("open"); setTimeout(() => { el.hidden = true; }, 450);
+  if (start) { window.scrollTo({ top: 0, behavior: "smooth" }); setTimeout(() => $("#q").focus({ preventScroll: true }), 400); }
+  else guideFrom?.focus?.({ preventScroll: true });
+}
+const guideStep = (d) => { const n = gi + d; if (n < 0) return; if (n >= GUIDE.length) return closeGuide(true); gi = n; guideRender(d); };
+$("#guide").addEventListener("click", (e) => { if (e.target.id === "guide") closeGuide(); });
+(function autoGuide() {
+  let seen = false; try { seen = !!localStorage.getItem("sq-guide"); } catch {}
+  if (seen || /[#&](q|s)=/.test(location.hash)) return;        // arrived from a shared link: let them get straight to it
+  setTimeout(() => { if (!document.querySelector(".drawer.open, .modal.open")) openGuide(); }, sessionStorage.getItem("sq-intro") ? 700 : 2100);
+})();
+
+/* ═══ toast + calm confetti ═══ */
+function toast(msg, xp = 0, icon = "sparkles") {
+  const el = document.createElement("div"); el.className = "toast";
+  el.innerHTML = `${ic(icon)}<span>${esc(msg)}</span>${xp ? `<span class="xpv">+${xp} XP</span>` : ""}`;
+  $("#toasts").append(el);
+  setTimeout(() => { el.classList.add("out"); setTimeout(() => el.remove(), 350); }, 2600);
+}
+const fx = $("#fx"), fxc = fx.getContext("2d"); let parts = [], fxOn = false;
+function confetti(n = 110) {
+  if (reduceMotion) return;
+  fx.width = innerWidth * devicePixelRatio; fx.height = innerHeight * devicePixelRatio;
+  const cols = ["#d99a2b", "#e0843f", "#a4532b", "#8c9e6a", "#f1cf86"];
+  for (let i = 0; i < n; i++) parts.push({ x: innerWidth / 2 + (Math.random() - .5) * 200, y: innerHeight * .35, vx: (Math.random() - .5) * 11, vy: -Math.random() * 10 - 3, r: Math.random() * 6 + 3, c: cols[i % 5], a: Math.random() * 6, life: 1 });
+  if (!fxOn) { fxOn = true; fx.style.display = "block"; requestAnimationFrame(fxLoop); }
+}
+function fxLoop() {
+  fxc.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); fxc.clearRect(0, 0, innerWidth, innerHeight);
+  parts = parts.filter((p) => p.life > 0);
+  for (const p of parts) { p.vy += .22; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.a += .08; p.life -= .009;
+    fxc.save(); fxc.globalAlpha = Math.max(p.life, 0); fxc.translate(p.x, p.y); fxc.rotate(p.a); fxc.fillStyle = p.c; fxc.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); fxc.restore(); }
+  if (parts.length) requestAnimationFrame(fxLoop); else { fxOn = false; fxc.clearRect(0, 0, innerWidth, innerHeight); fx.style.display = "none"; }
+}
+
+/* ═══ typing placeholder ═══ */
+(function typer() {
+  const q = $("#q"); let i = 0, j = 0, del = false;
+  setInterval(() => {
+    if (document.activeElement === q || q.value || document.hidden) return;
+    const s = EXAMPLES[i]; j += del ? -1 : 1;
+    q.placeholder = s.slice(0, Math.max(j, 0)) + "▍";
+    if (!del && j > s.length + 16) del = true;
+    if (del && j <= 0) { del = false; i = (i + 1) % EXAMPLES.length; }
+  }, 75);
+})();
+
+/* ═══ boot ═══ */
+$("#examples").innerHTML = "Try: " + EXAMPLES.slice(0, 4).map((e) => `<button type="button" data-example="${esc(e)}">${esc(e.replace(/^I want (my AI )?to /, ""))}</button>`).join(" · ");
+paintScene(); renderWorks(); hydrateIcons(); setAgent(st.agent, true); renderXP(); renderHome(); opening(); load();
+</script>
+</body>
+</html>
